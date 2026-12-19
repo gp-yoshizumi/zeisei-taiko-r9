@@ -263,9 +263,76 @@
   .btn.disabled { background: #fff; color: var(--sub); border: 1px dashed #CDBFC1; cursor: default; pointer-events: none; }
   .movie-note { font-size: 13px; color: var(--sub); margin: 12px 0 0; }
   @media (max-width: 860px) {
-    .movie-grid { grid-template-columns: 1fr; }
+    .movie-grid { grid-template-columns: minmax(0, 1fr); }
+    .movie-points { flex-wrap: wrap; row-gap: 12px; }
+    .movie-points span { white-space: normal; }
     .btn.outline { margin: 10px 0 0; }
     .movie-points li { padding: 0 14px; }
+  }
+  /* 改正事項の一覧表 */
+  .summary { padding-top: 56px; }
+  .vmark-inline { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: var(--wine-grad); color: #fff; align-items: center; justify-content: center; vertical-align: -5px; margin: 0 4px; }
+  .vmark-inline svg { width: 12px; height: 12px; margin-left: 2px; }
+  .sum-table { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; }
+  .sum-row { display: grid; grid-template-columns: 64px minmax(220px, 1.1fr) 2fr 128px; align-items: center; border-top: 1px solid var(--line); }
+  .sum-row > div { padding: 12px 16px; }
+  .sum-head { background: var(--wine-grad); color: #fff; font-size: 13px; letter-spacing: .08em; border-top: 0; }
+  .sum-head > div { padding: 12px 16px; }
+  .sum-ch { background: var(--bg-soft); font-size: 13px; font-weight: 700; color: var(--wine); padding: 9px 16px; border-top: 1px solid var(--line); letter-spacing: .04em; }
+  .sum-ch span { color: var(--accent); margin-right: 10px; }
+  .sum-no { font-feature-settings: "tnum"; color: var(--sub); font-size: 14px; text-align: center; }
+  .sum-title { font-weight: 700; font-size: 15px; line-height: 1.55; }
+  .sum-title a { color: var(--ink); text-decoration: none; }
+  .sum-title a:hover { color: var(--wine); text-decoration: underline; }
+  .sum-text { font-size: 14px; color: #4A4143; line-height: 1.7; }
+  .sum-v { text-align: center; }
+  .sum-row.clickable { cursor: pointer; transition: background .15s; }
+  .sum-row.clickable:hover { background: var(--wine-tint); }
+  .vbtn {
+    display: inline-flex; align-items: center; gap: 6px; border: 0; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700;
+    color: #fff; background: var(--wine-grad); border-radius: 999px; padding: 6px 14px 6px 8px; white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(106,18,32,.25); transition: transform .15s, box-shadow .15s;
+  }
+  .vbtn .ic { width: 22px; height: 22px; border-radius: 50%; background: #fff; color: var(--wine); display: flex; align-items: center; justify-content: center; }
+  .vbtn .ic svg { width: 11px; height: 11px; margin-left: 2px; }
+  .sum-row.clickable:hover .vbtn, .vbtn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(106,18,32,.32); }
+  .vbtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  /* 動画の窓 */
+  .modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .modal[hidden] { display: none; }
+  .modal-back { position: absolute; inset: 0; background: rgba(30,6,10,.72); backdrop-filter: blur(3px); }
+  .modal-box {
+    position: relative; background: #fff; border-radius: 10px; width: min(440px, 100%); max-height: calc(100vh - 40px); overflow: auto;
+    padding: 26px 24px 22px; box-shadow: 0 24px 60px rgba(0,0,0,.35);
+  }
+  .modal-close { position: absolute; top: 10px; right: 12px; border: 0; background: none; font-size: 26px; line-height: 1; cursor: pointer; color: var(--sub); }
+  .modal-meta { font-size: 12px; color: var(--sub); letter-spacing: .06em; }
+  .modal-box h3 { margin: 4px 32px 14px 0; font-size: 18px; line-height: 1.5; }
+  .modal-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .modal-tabs button { border: 1px solid var(--line); background: #fff; border-radius: 4px; padding: 4px 10px; font: inherit; font-size: 12px; cursor: pointer; }
+  .modal-tabs button[aria-pressed="true"] { background: var(--wine-grad); color: #fff; border-color: transparent; }
+  .modal-body .frame { position: relative; width: min(300px, 100%); margin: 0 auto; aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; background: #1d1d1d; }
+  .modal-body iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .modal-body .placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 20px 18px; color: #fff;
+    background: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 100% 22px, linear-gradient(165deg, #9A2533 0%, #5A0E1B 55%, #2E050C 100%); }
+  .modal-body .placeholder .ttl { font-size: 17px; line-height: 1.6; font-weight: 700; }
+  .modal-body .placeholder .soon { align-self: flex-start; font-size: 12px; border: 1px solid rgba(255,255,255,.45); color: #F1D9B5; border-radius: 999px; padding: 2px 10px; }
+  .modal-body .placeholder .brand { font-size: 11px; opacity: .8; }
+  .modal-body .vt { font-size: 13px; color: var(--sub); text-align: center; margin: 10px 0 0; }
+  .modal-more { display: block; text-align: center; margin-top: 14px; font-size: 13px; color: var(--wine); }
+  body.modal-open { overflow: hidden; }
+
+  @media (max-width: 860px) {
+    .sum-head { display: none; }
+    .sum-row { grid-template-columns: 44px 1fr; grid-template-areas: "no title" "no text" "no v"; }
+    .sum-row > div { padding: 4px 12px; }
+    .sum-row { padding: 10px 0; }
+    .sum-no { grid-area: no; align-self: start; padding-top: 6px !important; }
+    .sum-title { grid-area: title; }
+    .sum-text { grid-area: text; }
+    .sum-v { grid-area: v; text-align: left; }
+    .sum-v:empty { display: none; }
   }
 </style>
 </head>
@@ -277,7 +344,8 @@
     <div class="name">令和9年度<br>税制改正大綱 まとめ</div>
     <nav>
       <a href="#about">税制改正大綱とは</a>
-      <a href="#items">改正事項の一覧</a>
+      <a href="#summary">改正事項の一覧</a>
+      <a href="#items">くわしい解説</a>
       <a href="#future">今後の検討事項</a>
       <a href="#movie">音声解説動画</a>
       <a href="#download">資料ダウンロード</a>
@@ -290,7 +358,7 @@
     <div class="wrap">
       <div class="date">令和8年12月18日　自由民主党・日本維新の会　発表</div>
       <h1>令和9年度 税制改正大綱 まとめ</h1>
-      <p class="lead">来年からの税のルールがどう変わるのかを、改正事項ごとに「ひとことで言うと」でまとめました。主な項目は、1分ほどのショート動画でも解説しています。各項目の解説資料は、PDFでダウンロードできます。</p>
+      <p class="lead">来年からの税のルールがどう変わるのかを、改正事項ごとに「ひとことで言うと」でまとめました。主な項目は、1分ほどのショート動画でも解説しています。全体を約50分で聞ける音声解説動画も、無料でダウンロードできます。</p>
       <div class="stats">
         <div class="stat"><b id="stat-items">49</b><span>改正事項</span></div>
         <div class="stat"><b id="stat-videos">17</b><span>ショート動画</span></div>
@@ -306,6 +374,14 @@
     </div>
   </section>
 
+  <section class="block summary" id="summary">
+    <div class="wrap">
+      <h2 class="sec">改正事項の一覧</h2>
+      <p class="sec-lead">49の改正事項を、ひとことでまとめました。<span class="vmark-inline"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>のある項目は、行をクリックするとショート動画を見られます。</p>
+      <div class="sum-table" id="sum-table" role="table" aria-label="改正事項の一覧"></div>
+    </div>
+  </section>
+
   <section class="block soft" id="about">
     <div class="wrap">
       <h2 class="sec">税制改正大綱とは</h2>
@@ -314,16 +390,10 @@
         <div class="intro-card">
           <h3>税制改正大綱ってなに？</h3>
           <p id="intro-what"></p>
-          <a class="btn ghost" id="intro-what-pdf" download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
-            資料（PDF）</a>
         </div>
         <div class="intro-card">
           <h3>今回の改正の全体像</h3>
           <p id="intro-overview"></p>
-          <a class="btn ghost" id="intro-overview-pdf" download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
-            資料（PDF）</a>
         </div>
       </div>
     </div>
@@ -350,9 +420,6 @@
       <h2 class="sec" id="future-title">今後の検討事項</h2>
       <p class="sec-lead" id="future-lead"></p>
       <div class="future-grid" id="future-grid"></div>
-      <a class="btn ghost" id="future-pdf" download>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
-        資料（PDF）</a>
     </div>
   </section>
 
@@ -380,7 +447,7 @@
   <section class="block" id="download">
     <div class="wrap">
       <h2 class="sec">資料ダウンロード</h2>
-      <p class="sec-lead">このサイトの内容をまとめた解説資料です。社内での説明などにお使いください。各項目の資料は、項目ごとの「資料（PDF）」からダウンロードできます。</p>
+      <p class="sec-lead">このサイトの内容をまとめた解説資料です。社内での説明などにお使いください。</p>
       <a class="btn" href="docs/r9-zeisei-taiko-all.pdf" download="令和9年度_税制改正大綱_やさしい解説.pdf">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
         令和9年度 税制改正大綱 やさしい解説 <small>PDF・60ページ</small>
@@ -411,6 +478,18 @@
   </div>
 </footer>
 
+<div class="modal" id="modal" hidden>
+  <div class="modal-back" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" type="button" data-close aria-label="閉じる">×</button>
+    <div class="modal-meta" id="modal-meta"></div>
+    <h3 id="modal-title"></h3>
+    <div class="modal-tabs" id="modal-tabs"></div>
+    <div class="modal-body" id="modal-body"></div>
+    <a class="modal-more" id="modal-more" href="#">この項目のくわしい解説を見る →</a>
+  </div>
+</div>
+
 <script src="data.js"></script>
 <script src="videos.js"></script>
 <script>
@@ -429,9 +508,6 @@
     if (m) return m[1];
     return /^[A-Za-z0-9_-]{11}$/.test(v) ? v : "";
   }
-
-  // 資料の保存名：「改正事項05_交際費課税の見直し.pdf」のように日本語の名前にする
-  const fileName = (it) => "令和9年度税制改正大綱_" + String(it.no).padStart(2, "0") + "_" + it.title.replace(/[\\/:*?"<>|]/g, "") + ".pdf";
 
   // 音声解説動画（約50分）のダウンロード
   (function () {
@@ -454,14 +530,11 @@
   // はじめに
   document.getElementById("intro-what").textContent = D.intro.what;
   document.getElementById("intro-overview").textContent = D.intro.overview;
-  const w = document.getElementById("intro-what-pdf"); w.href = D.intro.pdf2; w.download = "令和9年度税制改正大綱_税制改正大綱ってなに.pdf";
-  const o = document.getElementById("intro-overview-pdf"); o.href = D.intro.pdf3; o.download = "令和9年度税制改正大綱_今回の改正の全体像.pdf";
 
   // 今後の検討事項
   document.getElementById("future-lead").textContent = D.future.hitokoto;
   document.getElementById("future-grid").innerHTML = D.future.list.map(f =>
     `<div><b>${esc(f.name)}</b><p>${esc(f.desc)}</p></div>`).join("");
-  const fp = document.getElementById("future-pdf"); fp.href = D.future.pdf; fp.download = "令和9年度税制改正大綱_今後の検討事項.pdf";
 
   function videoHtml(v) {
     const id = youtubeId(URLS[v.key]);
@@ -486,13 +559,71 @@
         <h3>${esc(it.title)}</h3>
         <div class="hitokoto"><span class="label">ひとことで言うと</span><p>${esc(it.hitokoto)}</p></div>
         ${(points || when) ? `<details class="more"><summary>もう少しくわしく</summary>${points}${when}</details>` : ""}
-        <div class="actions">
-          <a class="btn ghost" href="${esc(it.pdf)}" download="${esc(fileName(it))}">${DL_ICON}資料（PDF）</a>
-        </div>
       </div>
       ${hasV ? `<div class="videos${it.videos.length > 1 ? " many" : ""}">${it.videos.map(videoHtml).join("")}</div>` : ""}
     </article>`;
   }
+
+  // 冒頭の一覧表
+  const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+  const sum = document.getElementById("sum-table");
+  let rows = `<div class="sum-row sum-head" role="row"><div role="columnheader" style="text-align:center">番号</div><div role="columnheader">改正事項</div><div role="columnheader">ひとことで言うと</div><div role="columnheader" style="text-align:center">ショート動画</div></div>`;
+  D.chapters.forEach((c, ci) => {
+    rows += `<div class="sum-ch" role="row"><span>${esc(c.no)}</span>${esc(c.title)}</div>`;
+    D.items.filter(it => it.chapter === ci).forEach(it => {
+      const n = it.videos.length;
+      const btn = n ? `<button class="vbtn" type="button" data-open="${it.no}" aria-label="${esc(it.title)}のショート動画を見る"><span class="ic">${PLAY}</span>動画${n > 1 ? "（" + n + "本）" : "を見る"}</button>` : "";
+      rows += `<div class="sum-row${n ? " clickable" : ""}" role="row"${n ? ` data-open="${it.no}"` : ""}>
+        <div class="sum-no" role="cell">${String(it.no).padStart(2, "0")}</div>
+        <div class="sum-title" role="cell"><a href="#item-${it.no}">${esc(it.title)}</a></div>
+        <div class="sum-text" role="cell">${esc(it.hitokoto)}</div>
+        <div class="sum-v" role="cell">${btn}</div></div>`;
+    });
+  });
+  sum.innerHTML = rows;
+
+  // ショート動画の窓
+  const modal = document.getElementById("modal");
+  let lastFocus = null;
+  function showVideo(it, i) {
+    const v = it.videos[i];
+    const id = youtubeId(URLS[v.key]);
+    document.getElementById("modal-body").innerHTML = `<div class="frame">${id
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+      : `<div class="placeholder"><span class="soon">動画は公開準備中</span><span class="ttl">${esc(v.title)}</span><span class="brand">ガルベラチャンネル</span></div>`}</div>
+      ${id ? `<p class="vt">${esc(v.title)}</p>` : ""}`;
+    document.querySelectorAll("#modal-tabs button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
+  }
+  function openModal(no) {
+    const it = D.items.find(x => x.no === Number(no));
+    if (!it || !it.videos.length) return;
+    lastFocus = document.activeElement;
+    document.getElementById("modal-meta").textContent = "改正事項 " + String(it.no).padStart(2, "0") + "／" + D.items.length;
+    document.getElementById("modal-title").textContent = it.title;
+    const tabs = document.getElementById("modal-tabs");
+    tabs.innerHTML = it.videos.length > 1 ? it.videos.map((v, j) => `<button type="button" data-i="${j}">動画${j + 1}</button>`).join("") : "";
+    tabs.onclick = e => { const b = e.target.closest("button"); if (b) showVideo(it, Number(b.dataset.i)); };
+    document.getElementById("modal-more").href = "#item-" + it.no;
+    showVideo(it, 0);
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    modal.querySelector(".modal-close").focus();
+  }
+  function closeModal() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.getElementById("modal-body").innerHTML = "";   // 再生を止める
+    document.body.classList.remove("modal-open");
+    if (lastFocus) lastFocus.focus();
+  }
+  sum.addEventListener("click", e => {
+    if (e.target.closest("a")) return;   // 項目名のリンクは、くわしい解説へ移動
+    const r = e.target.closest("[data-open]");
+    if (r) openModal(r.dataset.open);
+  });
+  modal.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeModal(); });
+  document.getElementById("modal-more").addEventListener("click", closeModal);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
   // 一覧を組み立てる
   const list = document.getElementById("list");
