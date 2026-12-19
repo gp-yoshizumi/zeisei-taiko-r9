@@ -427,3 +427,25 @@
   }
 
   header.site nav a.nav-cta, header.site nav a.nav-cta:hover { color: #fff; text-decoration: none; }
+
+  /* トップ画像 */
+  .hero.has-photo { padding-top: 0; }
+  .hero-photo { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #2E050C; cursor: pointer; overflow: hidden; }
+  .hero-photo img { display: block; width: 100%; height: auto; max-height: 560px; object-fit: cover; object-position: 70% center; }
+  .hero-photo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 28%; background: linear-gradient(180deg, rgba(46,5,12,0), rgba(46,5,12,.55)); pointer-events: none; }
+  .hero-photo .play {
+    position: absolute; left: 71.3%; top: 46%; transform: translate(-50%, -50%); z-index: 1;
+    width: clamp(56px, 6vw, 88px); height: clamp(56px, 6vw, 88px); border-radius: 50%; display: grid; place-items: center;
+    background: rgba(106,18,32,.9); color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.35), 0 0 0 10px rgba(255,255,255,.3); transition: box-shadow .2s, transform .2s;
+  }
+  .hero-photo .play svg { width: 44%; height: 44%; margin-left: 6%; }
+  .hero-photo:hover .play { box-shadow: 0 10px 30px rgba(0,0,0,.35), 0 0 0 18px rgba(255,255,255,.3); transform: translate(-50%, -50%) scale(1.04); }
+  .hero.has-photo .hero-grid { grid-template-columns: minmax(0, 1fr); padding-top: 56px; }
+  .hero.has-photo .hero-player { display: none; }
+  .hero.has-photo h1 { margin-top: 10px; }
+  .hero.has-photo p.lead { max-width: 760px; }
+  @media (max-width: 860px) {
+    .hero-photo img { aspect-ratio: 16 / 9; object-position: 72% center; }
+    .hero-photo .play { left: 71%; top: 45%; }
+    .hero.has-photo .hero-grid { padding-top: 36px; }
+  }
