@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>令和9年度 税制改正大綱 まとめ｜税理士法人ガルベラ・パートナーズ</title>
-<meta name="description" content="令和9年度税制改正大綱の改正事項を、ひとことの解説・ショート動画・PDF資料でまとめました。運営：税理士法人ガルベラ・パートナーズ">
+<title>聞くだけでわかる 令和9年度 税制改正大綱｜音声付き解説資料を無料公開｜税理士法人ガルベラ・パートナーズ</title>
+<meta name="description" content="令和9年度税制改正大綱の解説資料を、約50分の音声付きで無料公開。スライドを見ながら聞くだけで、49の改正事項の全体がわかります。解説資料（PDF）もいつでもダウンロードできます。運営：税理士法人ガルベラ・パートナーズ">
 <link rel="icon" href="assets/logo-tate.png">
 <style>
   :root {
@@ -334,6 +334,83 @@
     .sum-v { grid-area: v; text-align: left; }
     .sum-v:empty { display: none; }
   }
+  /* 音声付き解説資料を主役にした冒頭 */
+  .hero { padding: 72px 0 0; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 48px; align-items: center; }
+  .hero h1 { font-size: clamp(30px, 4.3vw, 54px); line-height: 1.25; margin: 14px 0 20px; }
+  .nw { white-space: nowrap; }
+  header.site nav a, .nav-cta { white-space: nowrap; }
+  .hero p.lead { font-size: 17px; max-width: 560px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+  .cta .btn.outline { margin-left: 0; }
+  .btn-play { font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; padding: 14px 26px; }
+  .hero .btn-play { background: #fff; color: var(--wine); border-color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  .hero .btn-play svg { width: 18px; height: 18px; }
+  .hero-note { font-size: 13px; color: #E9C9A0; margin: 8px 0 0; }
+  .hero-player {
+    position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid rgba(255,255,255,.22); border-radius: 10px;
+    cursor: pointer; overflow: hidden; color: #fff; font: inherit; text-align: left; padding: 0;
+    background:
+      linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(150deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.02) 60%),
+      linear-gradient(120deg, #4A0A15 0%, #7A1826 60%, #A8303F 100%);
+    box-shadow: 0 30px 60px rgba(0,0,0,.35);
+    transition: transform .2s;
+  }
+  .hero-player:hover { transform: translateY(-3px); }
+  .hero-player .hp-top { position: absolute; left: 20px; top: 16px; display: flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 700; }
+  .hp-badge { background: #fff; color: var(--wine); border-radius: 3px; padding: 1px 8px; font-size: 12px; }
+  .hero-player .hp-bottom { position: absolute; left: 20px; right: 20px; bottom: 14px; display: flex; justify-content: space-between; font-size: 12px; color: #F0DEDF; }
+  .hero-player .play, .movie-visual .play {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 84px; height: 84px; border-radius: 50%; background: rgba(255,255,255,.96); color: var(--wine);
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 12px rgba(255,255,255,.15);
+    transition: box-shadow .2s;
+  }
+  .hero-player:hover .play, .movie-visual:hover .play { box-shadow: 0 0 0 18px rgba(255,255,255,.2); }
+  .hero-player .play svg { width: 34px; height: 34px; margin-left: 5px; }
+  .hero .stats { margin: 56px 0 0; padding: 22px 0 26px; border-top: 1px solid rgba(255,255,255,.16); gap: 0; }
+  .hero .stat b small { font-size: 16px; margin-left: 2px; font-weight: 700; }
+  .nav-cta { display: inline-flex; align-items: center; gap: 6px; border: 0; cursor: pointer; font: inherit; font-size: 13px; font-weight: 700;
+    color: #fff; background: var(--wine-grad); border-radius: 4px; padding: 7px 14px; }
+  .nav-cta svg { width: 12px; height: 12px; }
+  header.site nav { align-items: center; }
+  /* 音声付き解説資料とは */
+  .movie { border-top: 0; }
+  .feature { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 14px; }
+  .feature li { padding-left: 18px; border-left: 3px solid var(--accent); }
+  .feature b { display: block; font-size: 16px; color: var(--wine); }
+  .feature span { font-size: 14px; color: var(--sub); }
+  .movie .btn-play { color: #fff; }
+  .movie-visual { border: 0; padding: 0; background: none; cursor: pointer; display: block; width: 100%; }
+  .movie-visual .screen { display: block; }
+  /* PDF */
+  .dl-card { display: grid; grid-template-columns: 120px 1fr; gap: 36px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 36px 40px; }
+  .dl-icon { width: 120px; height: 150px; border-radius: 6px; background: var(--wine-grad); color: #fff; font-weight: 700; font-size: 26px; letter-spacing: .1em;
+    display: flex; align-items: flex-end; justify-content: center; padding-bottom: 22px; box-shadow: 0 14px 30px rgba(106,18,32,.25);
+    clip-path: polygon(0 0, 78% 0, 100% 18%, 100% 100%, 0 100%); }
+  .dl-body .sec-lead { margin-bottom: 20px; }
+  /* 本編の窓 */
+  .modal-box.wide { width: min(980px, 100%); }
+  .full-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #111; }
+  .full-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .full-soon { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; color: #fff; padding: 20px;
+    background: linear-gradient(120deg, #2E050C 0%, #5A0E1B 45%, #8E1F2B 100%); }
+  .full-soon .soon { font-size: 12px; border: 1px solid rgba(255,255,255,.45); color: #F1D9B5; border-radius: 999px; padding: 2px 12px; }
+  .full-soon b { font-size: 20px; }
+  .full-soon span:last-child { font-size: 14px; color: #F0DEDF; }
+  .full-foot { font-size: 13px; color: var(--sub); margin: 12px 0 0; text-align: center; }
+  @media (max-width: 860px) {
+    .hero { padding-top: 48px; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .hero .stats { margin-top: 36px; row-gap: 16px; }
+    .hero .stat { padding: 0 18px; }
+    .hero .stat b { font-size: 30px; }
+    .dl-card { grid-template-columns: 1fr; padding: 26px 22px; gap: 20px; }
+    .dl-icon { width: 80px; height: 100px; font-size: 18px; padding-bottom: 14px; }
+    .cta .btn { width: 100%; justify-content: center; }
+  }
 </style>
 </head>
 <body>
@@ -343,34 +420,62 @@
     <a class="logo" href="#top"><img src="assets/logo-yoko.png" alt="ガルベラ・パートナーズ"></a>
     <div class="name">令和9年度<br>税制改正大綱 まとめ</div>
     <nav>
-      <a href="#about">税制改正大綱とは</a>
+      <a href="#movie">音声付き解説資料とは</a>
       <a href="#summary">改正事項の一覧</a>
-      <a href="#items">くわしい解説</a>
-      <a href="#future">今後の検討事項</a>
-      <a href="#movie">音声解説動画</a>
-      <a href="#download">資料ダウンロード</a>
+      <a href="#download">PDFダウンロード</a>
+      <button class="nav-cta" type="button" data-play-full><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>音声付き解説資料</button>
     </nav>
   </div>
 </header>
 
 <main id="top">
   <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="date">令和9年度 税制改正大綱　音声付き解説資料を無料公開</div>
+        <h1><span class="nw">聞くだけで、</span><br><span class="nw">税制改正がわかる。</span></h1>
+        <p class="lead">令和9年度 税制改正大綱の全60ページの解説資料を、約50分の音声でていねいに読み解きました。スライドを見ながら聞くだけで、49の改正事項の全体がつかめます。</p>
+        <div class="cta">
+          <button class="btn btn-play" type="button" data-play-full><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>音声付き解説資料を見る <small>約50分・無料</small></button>
+          <a class="btn outline" href="docs/r9-zeisei-taiko-all.pdf" download="令和9年度_税制改正大綱_やさしい解説.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>解説資料（PDF）をダウンロード <small>音声なし</small></a>
+        </div>
+        <p class="hero-note">登録不要・無料。PDFはいつでもダウンロードできます。</p>
+      </div>
+      <button class="hero-player" type="button" data-play-full aria-label="音声付き解説資料を再生する">
+        <span class="hp-top"><span class="hp-badge">音声付き</span><span>令和9年度 税制改正大綱 解説</span></span>
+        <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="hp-bottom"><span>全60ページ</span><span>約50分</span></span>
+      </button>
+    </div>
     <div class="wrap">
-      <div class="date">令和8年12月18日　自由民主党・日本維新の会　発表</div>
-      <h1>令和9年度 税制改正大綱 まとめ</h1>
-      <p class="lead">来年からの税のルールがどう変わるのかを、改正事項ごとに「ひとことで言うと」でまとめました。主な項目は、1分ほどのショート動画でも解説しています。全体を約50分で聞ける音声解説動画も、無料でダウンロードできます。</p>
       <div class="stats">
+        <div class="stat"><b>約50<small>分</small></b><span>音声による解説</span></div>
+        <div class="stat"><b>60<small>ページ</small></b><span>解説資料</span></div>
         <div class="stat"><b id="stat-items">49</b><span>改正事項</span></div>
         <div class="stat"><b id="stat-videos">17</b><span>ショート動画</span></div>
-        <div class="stat"><b>6</b><span>章</span></div>
       </div>
-      <a class="btn" id="dl-all" href="docs/r9-zeisei-taiko-all.pdf" download="令和9年度_税制改正大綱_やさしい解説.pdf">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
-        解説資料をまとめてダウンロード <small>PDF・60ページ</small>
-      </a>
-      <a class="btn outline" href="#movie"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        音声解説動画（約50分）<small>無料ダウンロード</small>
-      </a>
+    </div>
+  </section>
+
+  <section class="block movie" id="movie">
+    <div class="wrap movie-grid">
+      <div>
+        <h2 class="sec">音声付き解説資料とは</h2>
+        <p class="sec-lead">税理士法人ガルベラ・パートナーズが作った税制改正大綱の解説資料に、ページごとの音声解説を付けたものです。資料を読む時間がない方も、再生するだけで内容がわかります。</p>
+        <ul class="feature">
+          <li><b>見ながら聞ける</b><span>スライドと音声が自動で進みます。ページをめくる必要はありません。</span></li>
+          <li><b>約50分で全体がわかる</b><span>49の改正事項を、専門用語をかみくだいて説明します。</span></li>
+          <li><b>無料・登録不要</b><span>このサイトでそのまま再生できます。移動中のスマホでも聞けます。</span></li>
+        </ul>
+        <button class="btn btn-play" type="button" data-play-full><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>音声付き解説資料を見る <small>約50分</small></button>
+        <p class="movie-note" id="full-status"></p>
+      </div>
+      <button class="movie-visual" type="button" data-play-full aria-label="音声付き解説資料を再生する">
+        <span class="screen">
+          <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="cap">令和9年度 税制改正大綱<br>音声付き解説資料（約50分）</span>
+        </span>
+      </button>
     </div>
   </section>
 
@@ -382,7 +487,7 @@
     </div>
   </section>
 
-  <section class="block soft" id="about">
+  <section class="block" id="about">
     <div class="wrap">
       <h2 class="sec">税制改正大綱とは</h2>
       <p class="sec-lead">まずは、大綱がどういうものか、今回の改正の全体像を確かめておきましょう。</p>
@@ -423,35 +528,17 @@
     </div>
   </section>
 
-  <section class="block movie" id="movie">
-    <div class="wrap movie-grid">
-      <div>
-        <h2 class="sec">音声で聞く 解説動画</h2>
-        <p class="sec-lead">税制改正大綱の全体を、スライドと音声で約50分にまとめた解説動画です。移動中や作業の合間に、聞き流すだけで全体をつかめます。どなたでも無料でダウンロードできます。</p>
-        <ul class="movie-points">
-          <li><b>約50分</b><span>全60ページを解説</span></li>
-          <li><b>MP4</b><span>パソコン・スマホで再生</span></li>
-          <li><b>無料</b><span>登録は不要</span></li>
-        </ul>
-        <div id="movie-action"></div>
-      </div>
-      <div class="movie-visual" aria-hidden="true">
-        <div class="screen">
-          <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          <span class="cap">令和9年度 税制改正大綱<br>音声解説（約50分）</span>
+
+  <section class="block soft" id="download">
+    <div class="wrap">
+      <div class="dl-card">
+        <div class="dl-icon" aria-hidden="true">PDF</div>
+        <div class="dl-body">
+          <h2 class="sec">解説資料（PDF・音声なし）</h2>
+          <p class="sec-lead">音声付き解説資料と同じ、全60ページの解説資料です。印刷して社内の説明に使ったり、手元で読み返したりするときにお使いください。いつでも無料でダウンロードできます。</p>
+          <a class="btn" href="docs/r9-zeisei-taiko-all.pdf" download="令和9年度_税制改正大綱_やさしい解説.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>解説資料をダウンロード <small>PDF・60ページ・約3MB</small></a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="block" id="download">
-    <div class="wrap">
-      <h2 class="sec">資料ダウンロード</h2>
-      <p class="sec-lead">このサイトの内容をまとめた解説資料です。社内での説明などにお使いください。</p>
-      <a class="btn" href="docs/r9-zeisei-taiko-all.pdf" download="令和9年度_税制改正大綱_やさしい解説.pdf">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
-        令和9年度 税制改正大綱 やさしい解説 <small>PDF・60ページ</small>
-      </a>
     </div>
   </section>
 </main>
@@ -490,6 +577,17 @@
   </div>
 </div>
 
+<div class="modal" id="modal-full" hidden>
+  <div class="modal-back" data-close-full></div>
+  <div class="modal-box wide" role="dialog" aria-modal="true" aria-label="音声付き解説資料">
+    <button class="modal-close" type="button" data-close-full aria-label="閉じる">×</button>
+    <div class="modal-meta">音声付き解説資料（約50分）</div>
+    <h3>令和9年度 税制改正大綱 やさしい解説</h3>
+    <div class="full-frame" id="full-frame"></div>
+    <p class="full-foot">音声のない解説資料（PDF）は、<a href="docs/r9-zeisei-taiko-all.pdf" download="令和9年度_税制改正大綱_やさしい解説.pdf">こちらからダウンロード</a>できます。</p>
+  </div>
+</div>
+
 <script src="data.js"></script>
 <script src="videos.js"></script>
 <script>
@@ -509,17 +607,31 @@
     return /^[A-Za-z0-9_-]{11}$/.test(v) ? v : "";
   }
 
-  // 音声解説動画（約50分）のダウンロード
+  // 音声付き解説資料（約50分・YouTube）をサイト内で再生する
   (function () {
     const v = window.FULL_VIDEO || {};
-    const box = document.getElementById("movie-action");
-    if (v.url) {
-      box.innerHTML = `<a class="btn" href="${esc(v.url)}" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>音声解説動画をダウンロード <small>MP4${v.size ? "・" + esc(v.size) : ""}</small></a>
-        <p class="movie-note">ファイルが大きいため、Wi-Fi のある場所でのダウンロードをおすすめします。</p>`;
-    } else {
-      box.innerHTML = `<span class="btn disabled">音声解説動画は公開準備中です</span>
-        <p class="movie-note">公開まで、もうしばらくお待ちください。</p>`;
+    const id = youtubeId(v.url);
+    const m = document.getElementById("modal-full");
+    const frame = document.getElementById("full-frame");
+    const st = document.getElementById("full-status");
+    st.textContent = id ? "YouTube の動画を、このサイトの中で再生します。" : "ただいま公開の準備中です。公開まで、もうしばらくお待ちください。";
+    let back = null;
+    function open() {
+      back = document.activeElement;
+      frame.innerHTML = id
+        ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="音声付き解説資料" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+        : `<div class="full-soon"><span class="soon">公開準備中</span><b>音声付き解説資料は、ただいま準備中です。</b><span>公開まで、もうしばらくお待ちください。<br>音声のない解説資料（PDF）は、いまダウンロードできます。</span></div>`;
+      m.hidden = false; document.body.classList.add("modal-open");
+      m.querySelector(".modal-close").focus();
     }
+    function close() {
+      if (m.hidden) return;
+      m.hidden = true; frame.innerHTML = ""; document.body.classList.remove("modal-open");
+      if (back) back.focus();
+    }
+    document.querySelectorAll("[data-play-full]").forEach(b => b.addEventListener("click", open));
+    m.addEventListener("click", e => { if (e.target.closest("[data-close-full]")) close(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
   })();
 
   // 冒頭の数字
