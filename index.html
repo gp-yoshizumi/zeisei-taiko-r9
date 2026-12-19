@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>令和9年度 税制改正大綱 まとめ｜税理士法人ガルベラ・パートナーズ</title>
+<meta name="description" content="令和9年度税制改正大綱の改正事項を、ひとことの解説・ショート動画・PDF資料でまとめました。運営：税理士法人ガルベラ・パートナーズ">
+<link rel="icon" href="assets/logo-tate.png">
+<style>
+  :root {
+    --wine: #8E1F2B;
+    --wine-dark: #6E1620;
+    --wine-tint: #F6ECED;
+    --ink: #2B2B2B;
+    --sub: #666;
+    --line: #E3DFDF;
+    --bg-soft: #F7F6F5;
+    --gold: #B89B5E;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body {
+    margin: 0; color: var(--ink); background: #fff;
+    font-family: "Yu Gothic", "YuGothic", "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif;
+    font-weight: 500; line-height: 1.8; font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--wine); }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* ヘッダー */
+  header.site {
+    position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96);
+    border-bottom: 1px solid var(--line); backdrop-filter: blur(6px);
+  }
+  header.site .wrap { display: flex; align-items: center; gap: 20px; height: 64px; }
+  header.site .logo img { height: 34px; width: auto; }
+  header.site .name { font-size: 14px; color: var(--sub); border-left: 1px solid var(--line); padding-left: 16px; line-height: 1.4; }
+  header.site nav { margin-left: auto; display: flex; gap: 22px; font-size: 14px; }
+  header.site nav a { color: var(--ink); text-decoration: none; }
+  header.site nav a:hover { color: var(--wine); }
+
+  /* 冒頭 */
+  .hero { padding: 72px 0 56px; border-bottom: 1px solid var(--line); }
+  .hero .date { color: var(--sub); letter-spacing: .12em; font-size: 14px; }
+  .hero h1 {
+    font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+    font-size: clamp(30px, 4.6vw, 48px); line-height: 1.35; margin: 10px 0 18px; color: var(--wine); font-weight: 600;
+  }
+  .hero p.lead { max-width: 720px; margin: 0 0 32px; font-size: 17px; }
+  .stats { display: flex; gap: 40px; flex-wrap: wrap; margin-bottom: 36px; }
+  .stat b { display: block; font-size: 34px; color: var(--wine); line-height: 1.2; font-weight: 600; }
+  .stat span { font-size: 13px; color: var(--sub); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 999px;
+    background: var(--wine); color: #fff; text-decoration: none; font-size: 15px; border: 1px solid var(--wine);
+    transition: background .15s;
+  }
+  .btn:hover { background: var(--wine-dark); }
+  .btn.ghost { background: #fff; color: var(--wine); }
+  .btn.ghost:hover { background: var(--wine-tint); }
+  .btn small { opacity: .8; font-size: 12px; }
+  .btn svg { width: 16px; height: 16px; flex: none; }
+
+  /* はじめに */
+  section.block { padding: 64px 0; }
+  section.block.soft { background: var(--bg-soft); }
+  h2.sec {
+    font-size: 26px; margin: 0 0 8px; font-weight: 600;
+    font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+  }
+  p.sec-lead { color: var(--sub); margin: 0 0 32px; }
+  .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .intro-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+  .intro-card h3 { margin: 0 0 10px; font-size: 18px; color: var(--wine); }
+  .intro-card p { margin: 0 0 16px; }
+
+  /* 絞り込み */
+  .tools {
+    position: sticky; top: 64px; z-index: 10; background: #fff; border-bottom: 1px solid var(--line);
+    padding: 14px 0;
+  }
+  .tools .wrap { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 14px;
+    font: inherit; font-size: 13px; cursor: pointer; color: var(--ink);
+  }
+  .chip[aria-pressed="true"] { background: var(--wine); border-color: var(--wine); color: #fff; }
+  .search {
+    margin-left: auto; display: flex; align-items: center; gap: 8px; border: 1px solid var(--line);
+    border-radius: 999px; padding: 5px 14px; min-width: 240px;
+  }
+  .search input { border: 0; outline: 0; font: inherit; font-size: 14px; width: 100%; }
+  .toggle { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; user-select: none; }
+  .toggle input { accent-color: var(--wine); width: 16px; height: 16px; }
+  .count { font-size: 13px; color: var(--sub); }
+
+  /* 章 */
+  .chapter { padding: 56px 0 8px; }
+  .chapter-head { display: flex; gap: 20px; align-items: baseline; margin-bottom: 8px; }
+  .chapter-head .no { color: var(--wine); font-size: 15px; letter-spacing: .12em; white-space: nowrap; }
+  .chapter-head h2 { margin: 0; font-size: 26px; font-weight: 600;
+    font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", serif; }
+  .chapter > p { color: var(--sub); margin: 0 0 28px; max-width: 820px; }
+
+  /* 改正事項 */
+  .item {
+    border: 1px solid var(--line); border-radius: var(--radius); background: #fff;
+    padding: 28px 30px; margin-bottom: 20px; display: grid; grid-template-columns: 1fr; gap: 28px;
+  }
+  .item.has-video { grid-template-columns: minmax(0, 1fr) auto; }
+  .item .meta { font-size: 13px; color: var(--sub); letter-spacing: .06em; display: flex; gap: 12px; align-items: center; }
+  .item .meta .tag { background: var(--wine-tint); color: var(--wine); border-radius: 4px; padding: 1px 8px; font-size: 12px; letter-spacing: 0; }
+  .item h3 { margin: 6px 0 14px; font-size: 21px; line-height: 1.5; font-weight: 600; }
+  .hitokoto { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; }
+  .hitokoto .label {
+    flex: none; background: var(--wine); color: #fff; font-size: 12px; border-radius: 4px; padding: 3px 9px; margin-top: 4px;
+    white-space: nowrap;
+  }
+  .hitokoto p { margin: 0; font-size: 17px; }
+  details.more { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 4px; }
+  details.more summary { cursor: pointer; font-size: 14px; color: var(--wine); list-style: none; }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary::before { content: "＋"; display: inline-block; width: 1.4em; }
+  details.more[open] summary::before { content: "－"; }
+  details.more ul { margin: 12px 0 12px; padding-left: 1.2em; }
+  details.more li { margin-bottom: 4px; }
+  dl.when { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 8px 0 4px; font-size: 14px; }
+  dl.when dt { color: var(--wine); white-space: nowrap; }
+  dl.when dd { margin: 0; }
+  .actions { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .actions .btn { padding: 8px 16px; font-size: 14px; }
+
+  /* 動画 */
+  .videos { display: flex; gap: 14px; align-items: flex-start; }
+  .video { width: 200px; }
+  .video .frame {
+    position: relative; width: 200px; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden;
+    background: #1d1d1d;
+  }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video .placeholder {
+    position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between;
+    padding: 18px 16px; color: #fff;
+    background: linear-gradient(160deg, var(--wine) 0%, #4a0f17 100%);
+  }
+  .video .placeholder .ttl { font-size: 15px; line-height: 1.55; font-weight: 600; }
+  .video .placeholder .soon {
+    align-self: flex-start; font-size: 12px; border: 1px solid rgba(255,255,255,.6); border-radius: 999px; padding: 2px 10px;
+  }
+  .video .placeholder .brand { font-size: 11px; opacity: .8; }
+  .video .cap { font-size: 12px; color: var(--sub); margin-top: 8px; line-height: 1.5; }
+  .videos.many { display: grid; grid-template-columns: repeat(2, 160px); gap: 14px; }
+  .videos.many .video, .videos.many .video .frame { width: 160px; }
+  .videos.many .placeholder .ttl { font-size: 13px; }
+
+  .empty { padding: 60px 0; text-align: center; color: var(--sub); display: none; }
+
+  /* 今後の検討事項 */
+  .future-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+  .future-grid div { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .future-grid b { display: block; color: var(--wine); margin-bottom: 6px; }
+  .future-grid p { margin: 0; font-size: 14px; }
+
+  /* フッター */
+  footer.site { border-top: 1px solid var(--line); padding: 56px 0 40px; font-size: 14px; }
+  .foot { display: grid; grid-template-columns: 180px 1fr; gap: 40px; align-items: start; }
+  .foot img { width: 130px; }
+  .foot h3 { margin: 0 0 4px; font-size: 18px; }
+  .foot .grp { color: var(--sub); margin: 0 0 20px; }
+  .offices { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 32px; margin: 0; }
+  .offices dt { color: var(--wine); font-weight: 600; }
+  .offices dd { margin: 0; color: var(--ink); }
+  .note { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--sub); font-size: 13px; }
+
+  @media (max-width: 860px) {
+    header.site .name, header.site nav { display: none; }
+    .intro-grid, .future-grid { grid-template-columns: 1fr; }
+    .item, .item.has-video { grid-template-columns: 1fr; padding: 22px 20px; }
+    .search { margin-left: 0; min-width: 0; flex: 1 1 100%; }
+    .foot { grid-template-columns: 1fr; }
+    .offices { grid-template-columns: 1fr; }
+    .tools { position: static; }
+    .hitokoto { flex-direction: column; gap: 6px; }
+    .hitokoto .label { margin-top: 0; }
+    .videos, .videos.many { display: flex; overflow-x: auto; gap: 12px; padding-bottom: 6px; }
+    .videos .video, .videos .video .frame, .videos.many .video, .videos.many .video .frame { width: 150px; flex: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="assets/logo-yoko.png" alt="ガルベラ・パートナーズ"></a>
+    <div class="name">令和9年度<br>税制改正大綱 まとめ</div>
+    <nav>
+      <a href="#about">税制改正大綱とは</a>
+      <a href="#items">改正事項の一覧</a>
+      <a href="#future">今後の検討事項</a>
+      <a href="#download">資料ダウンロード</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="date">令和8年12月18日　自由民主党・日本維新の会　発表</div>
+      <h1>令和9年度 税制改正大綱 まとめ</h1>
+      <p class="lead">来年からの税のルールがどう変わるのかを、改正事項ごとに「ひとことで言うと」でまとめました。主な項目は、1分ほどのショート動画でも解説しています。各項目の解説資料は、PDFでダウンロードできます。</p>
+      <div class="stats">
+        <div class="stat"><b id="stat-items">49</b><span>改正事項</span></div>
+        <div class="stat"><b id="stat-videos">17</b><span>ショート動画</span></div>
+        <div class="stat"><b>6</b><span>章</span></div>
+      </div>
+      <a class="btn" id="dl-all" href="docs/r9-zeisei-taiko-all.pdf" download="令和9年度_税制改正大綱_やさしい解説.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+        解説資料をまとめてダウンロード <small>PDF・60ページ</small>
+      </a>
+    </div>
+  </section>
+
+  <section class="block soft" id="about">
+    <div class="wrap">
+      <h2 class="sec">税制改正大綱とは</h2>
+      <p class="sec-lead">まずは、大綱がどういうものか、今回の改正の全体像を確かめておきましょう。</p>
+      <div class="intro-grid">
+        <div class="intro-card">
+          <h3>税制改正大綱ってなに？</h3>
+          <p id="intro-what"></p>
+          <a class="btn ghost" id="intro-what-pdf" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+            資料（PDF）</a>
+        </div>
+        <div class="intro-card">
+          <h3>今回の改正の全体像</h3>
+          <p id="intro-overview"></p>
+          <a class="btn ghost" id="intro-overview-pdf" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+            資料（PDF）</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="items">
+    <div class="tools">
+      <div class="wrap">
+        <div class="chips" id="chips" role="group" aria-label="章で絞り込む"></div>
+        <label class="toggle"><input type="checkbox" id="only-video"> 動画のある項目だけ</label>
+        <label class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input type="search" id="q" placeholder="ことばで探す（例：交際費、NISA）">
+        </label>
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+    <div class="wrap" id="list"></div>
+    <div class="wrap empty" id="empty">条件にあう項目はありません。</div>
+  </div>
+
+  <section class="block soft" id="future">
+    <div class="wrap">
+      <h2 class="sec" id="future-title">今後の検討事項</h2>
+      <p class="sec-lead" id="future-lead"></p>
+      <div class="future-grid" id="future-grid"></div>
+      <a class="btn ghost" id="future-pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+        資料（PDF）</a>
+    </div>
+  </section>
+
+  <section class="block" id="download">
+    <div class="wrap">
+      <h2 class="sec">資料ダウンロード</h2>
+      <p class="sec-lead">このサイトの内容をまとめた解説資料です。社内での説明などにお使いください。各項目の資料は、項目ごとの「資料（PDF）」からダウンロードできます。</p>
+      <a class="btn" href="docs/r9-zeisei-taiko-all.pdf" download="令和9年度_税制改正大綱_やさしい解説.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+        令和9年度 税制改正大綱 やさしい解説 <small>PDF・60ページ</small>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot">
+      <img src="assets/logo-tate.png" alt="ガルベラ・パートナーズ">
+      <div>
+        <h3>運営：税理士法人ガルベラ・パートナーズ</h3>
+        <p class="grp">税理士法人・社会保険労務士法人・行政書士法人を擁するグループ</p>
+        <dl class="offices">
+          <div><dt>東京</dt><dd>〒105-0001 東京都港区虎ノ門3丁目23番6号 RBM虎ノ門ビル7階</dd></div>
+          <div><dt>大阪</dt><dd>〒550-0012 大阪府大阪市西区立売堀1丁目2番12号 本町平成ビル9階</dd></div>
+          <div><dt>福岡</dt><dd>〒812-0013 福岡県福岡市博多区博多駅東1丁目5番8号 モアグランド博多ビル4階</dd></div>
+          <div><dt>名古屋</dt><dd>〒460-0008 愛知県名古屋市中区栄5丁目26番39号 GS栄ビル3階</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="note">
+      本サイトは、令和8年12月18日に発表された「令和9年度税制改正大綱」をもとに、内容をわかりやすくまとめたものです。大綱は今後の法改正の方針であり、実際の内容や適用の時期は、今後成立する法律・政令などでご確認ください。個別のご判断にあたっては、専門家にご相談ください。<br>
+      © 税理士法人ガルベラ・パートナーズ
+    </p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="videos.js"></script>
+<script>
+(function () {
+  const D = window.SITE_DATA;
+  const URLS = window.VIDEO_URLS || {};
+  const DL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>';
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // YouTube のアドレスから動画IDを取り出す（shorts / watch / youtu.be / IDだけ、のどれでもよい）
+  function youtubeId(v) {
+    if (!v) return "";
+    v = v.trim();
+    const m = v.match(/(?:shorts\/|embed\/|watch\?v=|youtu\.be\/|live\/)([A-Za-z0-9_-]{11})/);
+    if (m) return m[1];
+    return /^[A-Za-z0-9_-]{11}$/.test(v) ? v : "";
+  }
+
+  // 資料の保存名：「改正事項05_交際費課税の見直し.pdf」のように日本語の名前にする
+  const fileName = (it) => "令和9年度税制改正大綱_" + String(it.no).padStart(2, "0") + "_" + it.title.replace(/[\\/:*?"<>|]/g, "") + ".pdf";
+
+  // 冒頭の数字
+  const nVideos = D.items.reduce((a, it) => a + it.videos.length, 0);
+  document.getElementById("stat-items").textContent = D.items.length;
+  document.getElementById("stat-videos").textContent = nVideos;
+
+  // はじめに
+  document.getElementById("intro-what").textContent = D.intro.what;
+  document.getElementById("intro-overview").textContent = D.intro.overview;
+  const w = document.getElementById("intro-what-pdf"); w.href = D.intro.pdf2; w.download = "令和9年度税制改正大綱_税制改正大綱ってなに.pdf";
+  const o = document.getElementById("intro-overview-pdf"); o.href = D.intro.pdf3; o.download = "令和9年度税制改正大綱_今回の改正の全体像.pdf";
+
+  // 今後の検討事項
+  document.getElementById("future-lead").textContent = D.future.hitokoto;
+  document.getElementById("future-grid").innerHTML = D.future.list.map(f =>
+    `<div><b>${esc(f.name)}</b><p>${esc(f.desc)}</p></div>`).join("");
+  const fp = document.getElementById("future-pdf"); fp.href = D.future.pdf; fp.download = "令和9年度税制改正大綱_今後の検討事項.pdf";
+
+  function videoHtml(v) {
+    const id = youtubeId(URLS[v.key]);
+    const inner = id
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="${esc(v.title)}" loading="lazy"
+           allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+      : `<div class="placeholder"><span class="soon">動画は公開準備中</span>
+           <span class="ttl">${esc(v.title)}</span><span class="brand">ガルベラチャンネル</span></div>`;
+    return `<div class="video"><div class="frame">${inner}</div>${id ? `<div class="cap">${esc(v.title)}</div>` : ""}</div>`;
+  }
+
+  function itemHtml(it) {
+    const ch = D.chapters[it.chapter];
+    const hasV = it.videos.length > 0;
+    const points = it.points.length ? `<ul>${it.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : "";
+    const when = (it.itsukara || it.dareni)
+      ? `<dl class="when">${it.itsukara ? `<dt>いつから</dt><dd>${esc(it.itsukara)}</dd>` : ""}${it.dareni ? `<dt>だれに</dt><dd>${esc(it.dareni)}</dd>` : ""}</dl>` : "";
+    return `
+    <article class="item${hasV ? " has-video" : ""}" id="item-${it.no}">
+      <div>
+        <div class="meta">改正事項 ${String(it.no).padStart(2, "0")}／${D.items.length}${hasV ? `<span class="tag">動画あり${it.videos.length > 1 ? "（" + it.videos.length + "本）" : ""}</span>` : ""}</div>
+        <h3>${esc(it.title)}</h3>
+        <div class="hitokoto"><span class="label">ひとことで言うと</span><p>${esc(it.hitokoto)}</p></div>
+        ${(points || when) ? `<details class="more"><summary>もう少しくわしく</summary>${points}${when}</details>` : ""}
+        <div class="actions">
+          <a class="btn ghost" href="${esc(it.pdf)}" download="${esc(fileName(it))}">${DL_ICON}資料（PDF）</a>
+        </div>
+      </div>
+      ${hasV ? `<div class="videos${it.videos.length > 1 ? " many" : ""}">${it.videos.map(videoHtml).join("")}</div>` : ""}
+    </article>`;
+  }
+
+  // 一覧を組み立てる
+  const list = document.getElementById("list");
+  list.innerHTML = D.chapters.map((c, ci) => `
+    <section class="chapter" data-ch="${ci}">
+      <div class="chapter-head"><span class="no">${esc(c.no)}</span><h2>${esc(c.title)}</h2></div>
+      <p>${esc(c.lead)}</p>
+      ${D.items.filter(it => it.chapter === ci).map(itemHtml).join("")}
+    </section>`).join("");
+
+  // 絞り込み
+  const chips = document.getElementById("chips");
+  const labels = ["すべて"].concat(D.chapters.map(c => c.no));
+  chips.innerHTML = labels.map((l, i) => `<button class="chip" type="button" data-ch="${i - 1}" aria-pressed="${i === 0}">${esc(l)}</button>`).join("");
+  let curCh = -1;
+  chips.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    curCh = Number(b.dataset.ch);
+    chips.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b));
+    apply();
+  });
+  const q = document.getElementById("q");
+  const only = document.getElementById("only-video");
+  q.addEventListener("input", apply);
+  only.addEventListener("change", apply);
+
+  function apply() {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    D.items.forEach(it => {
+      const el = document.getElementById("item-" + it.no);
+      const hay = [it.title, it.hitokoto, it.itsukara, it.dareni].concat(it.points, it.videos.map(v => v.title)).join(" ").toLowerCase();
+      const ok = (curCh < 0 || it.chapter === curCh)
+        && (!only.checked || it.videos.length > 0)
+        && words.every(wd => hay.includes(wd));
+      el.style.display = ok ? "" : "none";
+      if (ok) shown++;
+    });
+    list.querySelectorAll(".chapter").forEach(sec => {
+      const any = [...sec.querySelectorAll(".item")].some(x => x.style.display !== "none");
+      sec.style.display = any ? "" : "none";
+    });
+    document.getElementById("count").textContent = shown + "件";
+    document.getElementById("empty").style.display = shown ? "none" : "block";
+  }
+  apply();
+})();
+</script>
+</body>
+</html>
