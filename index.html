@@ -83,7 +83,7 @@
   <section class="block summary" id="summary">
     <div class="wrap">
       <h2 class="sec">改正事項の一覧</h2>
-      <p class="sec-lead">49の改正事項を、ひとことでまとめました。<span class="vmark-inline"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>のある項目は、行をクリックするとショート動画を見られます。</p>
+      <p class="sec-lead">49の改正事項を、ひとことでまとめました。<span class="vmark-inline"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>のある項目は、行をクリックするとショート動画を見られます。「解説動画」では、解説資料のその項目のページを、音声つきで見られます（1本1分ほど）。</p>
       <div class="sum-table" id="sum-table" role="table" aria-label="改正事項の一覧"></div>
     </div>
   </section>
@@ -293,7 +293,13 @@
   // 冒頭の一覧表
   const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
   const sum = document.getElementById("sum-table");
-  let rows = `<div class="sum-row sum-head" role="row"><div role="columnheader" style="text-align:center">番号</div><div role="columnheader">改正事項</div><div role="columnheader">ひとことで言うと</div><div role="columnheader" style="text-align:center">ショート動画</div></div>`;
+  // 解説資料のそのページだけを音声つきで見る動画（videos/slideNN.mp4）
+  function slideBtn(it) {
+    if (!it.slide) return "";
+    const nn = String(it.slide).padStart(2, "0");
+    return `<a class="sbtn" href="videos/slide${nn}.mp4" target="_blank" rel="noopener" aria-label="${esc(it.title)}の解説動画（資料${it.slide}ページ）を見る"><span class="ic">${PLAY}</span>解説動画</a>`;
+  }
+  let rows = `<div class="sum-row sum-head" role="row"><div role="columnheader" style="text-align:center">番号</div><div role="columnheader">改正事項</div><div role="columnheader">ひとことで言うと</div><div role="columnheader" style="text-align:center">ショート動画</div><div role="columnheader" style="text-align:center">解説動画</div></div>`;
   D.chapters.forEach((c, ci) => {
     rows += `<div class="sum-ch" role="row"><span>${esc(c.no)}</span>${esc(c.title)}</div>`;
     D.items.filter(it => it.chapter === ci).forEach(it => {
@@ -303,7 +309,8 @@
         <div class="sum-no" role="cell">${String(it.no).padStart(2, "0")}</div>
         <div class="sum-title" role="cell"><a href="#item-${it.no}">${esc(it.title)}</a></div>
         <div class="sum-text" role="cell">${esc(it.hitokoto)}</div>
-        <div class="sum-v" role="cell">${btn}</div></div>`;
+        <div class="sum-v" role="cell">${btn}</div>
+        <div class="sum-s" role="cell">${slideBtn(it)}</div></div>`;
     });
   });
   sum.innerHTML = rows;
