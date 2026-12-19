@@ -8,14 +8,14 @@
 <link rel="icon" href="assets/logo-tate.png">
 <style>
   :root {
-    --wine: #0B2046;        /* 濃紺（メイン） */
-    --wine-dark: #06132E;
-    --wine-tint: #EAF0F8;
-    --accent: #2F7BF5;      /* 差し色の青 */
-    --ink: #1C2433;
-    --sub: #5B6577;
-    --line: #DDE3EC;
-    --bg-soft: #F4F6FA;
+    --wine: #6A1220;        /* 濃いワインレッド（メイン） */
+    --wine-dark: #460A14;
+    --wine-tint: #F7EDEE;
+    --accent: #B8925A;      /* 差し色のシャンパンゴールド */
+    --ink: #2A2224;
+    --sub: #6B6163;
+    --line: #E8DFE0;
+    --bg-soft: #FAF7F6;
     --radius: 6px;
   }
   * { box-sizing: border-box; }
@@ -144,7 +144,7 @@
     padding: 18px 16px; color: #fff;
     background:
       linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 100% 22px,
-      linear-gradient(165deg, #1C4F94 0%, #0B2452 55%, #06132E 100%);
+      linear-gradient(165deg, #9A2533 0%, #5A0E1B 55%, #2E050C 100%);
   }
   .video .placeholder .ttl { font-size: 15px; line-height: 1.55; font-weight: 700; }
   .video .placeholder .soon {
@@ -188,49 +188,49 @@
     .videos, .videos.many { display: flex; overflow-x: auto; gap: 12px; padding-bottom: 6px; }
     .videos .video, .videos .video .frame, .videos.many .video, .videos.many .video .frame { width: 150px; flex: none; }
   }
-  /* 濃紺の冒頭（見出しまわりを引きしめる） */
+  /* ワインレッドの冒頭（見出しまわりを引きしめる） */
   .hero {
     background:
       linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 48px 48px,
       linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px) 0 0 / 48px 48px,
-      radial-gradient(circle at 85% 20%, rgba(47,123,245,.35), transparent 45%),
-      linear-gradient(120deg, #06132E 0%, #0B2452 45%, #1A4A8C 100%);
+      radial-gradient(circle at 85% 15%, rgba(214,92,108,.35), transparent 45%),
+      linear-gradient(120deg, #2E050C 0%, #5A0E1B 45%, #8E1F2B 100%);
     color: #fff; border-bottom: 0; padding: 88px 0 72px;
   }
-  .hero .date { color: #9FB4D6; letter-spacing: .14em; }
+  .hero .date { color: #E9C9A0; letter-spacing: .14em; }
   .hero .date::before { content: ""; display: inline-block; width: 28px; height: 2px; background: var(--accent); vertical-align: middle; margin-right: 12px; }
   .hero h1 { color: #fff; letter-spacing: .04em; font-size: clamp(32px, 5vw, 54px); }
-  .hero p.lead { color: #D5DEEC; }
+  .hero p.lead { color: #F0DEDF; }
   .stats { gap: 0; }
   .stat { padding: 0 36px; border-left: 1px solid rgba(255,255,255,.18); }
   .stat:first-child { padding-left: 0; border-left: 0; }
   .hero .stat b { color: #fff; font-size: 42px; font-feature-settings: "tnum"; }
-  .hero .stat span { color: #9FB4D6; letter-spacing: .1em; }
+  .hero .stat span { color: #E9C9A0; letter-spacing: .1em; }
   .hero .btn { background: #fff; color: var(--wine); border-color: #fff; }
-  .hero .btn:hover { background: #E3EBF7; }
+  .hero .btn:hover { background: #F7EDEE; }
   h2.sec, .chapter-head h2 { letter-spacing: .03em; }
   h2.sec::before { content: ""; display: block; width: 32px; height: 3px; background: var(--accent); margin-bottom: 14px; }
   .chapter-head .no { color: var(--accent); font-weight: 700; }
   .item { transition: box-shadow .2s, border-color .2s; }
-  .item:hover { border-color: #C5D2E6; box-shadow: 0 6px 24px rgba(11,32,70,.08); }
-  .item .meta .tag { background: var(--accent); color: #fff; }
-  details.more summary { color: var(--accent); }
+  .item:hover { border-color: #DCC6C9; box-shadow: 0 6px 24px rgba(106,18,32,.10); }
+  .item .meta .tag { background: var(--wine-grad, var(--wine)); color: #fff; }
+  details.more summary { color: var(--wine); }
   .hitokoto .label { border-radius: 3px; }
   .chip { border-radius: 4px; }
   .chip[aria-pressed="true"] { background: var(--wine); border-color: var(--wine); }
   .search { border-radius: 4px; }
   .video .frame { border-radius: 8px; }
-  .video .placeholder .soon { border-color: rgba(255,255,255,.45); color: #BFD3F5; }
+  .video .placeholder .soon { border-color: rgba(255,255,255,.45); color: #F1D9B5; }
   footer.site { background: var(--bg-soft); }
   .offices dt { color: var(--wine); }
-  /* 濃紺のグラデーション */
-  :root { --navy-grad: linear-gradient(120deg, #06132E 0%, #0B2452 55%, #1A4A8C 100%); }
-  .btn { background: var(--navy-grad); border-color: #0B2452; }
-  .btn:hover { background: linear-gradient(120deg, #040E24 0%, #0A1F47 55%, #163F7A 100%); }
+  /* ワインレッドのグラデーション */
+  :root { --wine-grad: linear-gradient(120deg, #3A0710 0%, #6A1220 55%, #9A2533 100%); }
+  .btn { background: var(--wine-grad); border-color: #5A0E1B; }
+  .btn:hover { background: linear-gradient(120deg, #2A050B 0%, #540D19 55%, #84202D 100%); }
   .btn.ghost { background: #fff; }
   .btn.ghost:hover { background: var(--wine-tint); }
-  .hitokoto .label { background: var(--navy-grad); }
-  .chip[aria-pressed="true"] { background: var(--navy-grad); }
+  .hitokoto .label { background: var(--wine-grad); }
+  .chip[aria-pressed="true"] { background: var(--wine-grad); }
 </style>
 </head>
 <body>
