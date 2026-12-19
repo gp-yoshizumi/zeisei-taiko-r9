@@ -72,9 +72,9 @@
         <p class="movie-note" id="full-status"></p>
       </div>
       <button class="movie-visual" type="button" data-play-full aria-label="音声付き解説資料を再生する">
-        <span class="screen">
-          <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          <span class="cap">令和9年度 税制改正大綱<br>音声付き解説資料（約50分）</span>
+        <span class="screen has-img">
+          <img src="assets/movie-visual.webp" srcset="assets/movie-visual-sm.webp 720w, assets/movie-visual.webp 1280w" sizes="(max-width: 860px) 92vw, 560px"
+               width="1280" height="720" loading="lazy" alt="令和9年度 税制改正大綱 音声付き解説資料（約50分）。解説資料のページと税制改正大綱の本">
         </span>
       </button>
     </div>
@@ -209,7 +209,12 @@
     <div class="modal-meta">音声付き解説資料（約50分）</div>
     <h3>令和9年度 税制改正大綱 やさしい解説</h3>
     <div class="full-frame" id="full-frame"></div>
-    <p class="full-foot">音声のない解説資料（PDF）は、<a href="docs/r9-zeisei-taiko-all.pdf" download="令和9年度_税制改正大綱_やさしい解説.pdf">こちらからダウンロード</a>できます。</p>
+    <div class="full-bar">
+      <button type="button" class="fb-btn" id="full-prev">‹ 前のページ</button>
+      <label class="fb-sel"><span class="sr">再生するページ</span><select id="full-page"></select></label>
+      <button type="button" class="fb-btn" id="full-next">次のページ ›</button>
+    </div>
+    <p class="full-foot">1ページずつの動画を、最後まで自動で続けて再生します。音声のない解説資料（PDF）は、<a href="docs/r9-zeisei-taiko-all.pdf" download="令和9年度_税制改正大綱_やさしい解説.pdf">こちらからダウンロード</a>できます。</p>
   </div>
 </div>
 
@@ -234,26 +239,48 @@
 
   // 音声付き解説資料（約50分・YouTube）をサイト内で再生する
   (function () {
-    const v = window.FULL_VIDEO || {};
-    const id = youtubeId(v.url);
+    const PAGES = 60;   // videos/slide01.mp4 ～ slide60.mp4
     const m = document.getElementById("modal-full");
     const frame = document.getElementById("full-frame");
-    const st = document.getElementById("full-status");
-    st.textContent = id ? "YouTube の動画を、このサイトの中で再生します。" : "ただいま公開の準備中です。公開まで、もうしばらくお待ちください。";
-    let back = null;
+    const sel = document.getElementById("full-page");
+    document.getElementById("full-status").textContent = "このサイトの中で、全60ページを1ページ目から順に自動で再生します。";
+    // ページの名前（改正事項・章のページは、その題名を添える）
+    const names = {};
+    D.chapters.forEach(c => { names[c.slide] = c.no + "　" + c.title; });
+    D.items.forEach(it => { names[it.slide] = "改正事項" + String(it.no).padStart(2, "0") + "　" + it.title; });
+    names[1] = "表紙";
+    sel.innerHTML = Array.from({ length: PAGES }, (_, i) =>
+      `<option value="${i + 1}">${i + 1}／${PAGES}ページ${names[i + 1] ? "　" + esc(names[i + 1]) : ""}</option>`).join("");
+    const src = n => "videos/slide" + String(n).padStart(2, "0") + ".mp4";
+    let page = 1, video = null, warm = null, back = null;
+    function play(n) {
+      page = Math.min(Math.max(n, 1), PAGES);
+      sel.value = page;
+      document.getElementById("full-prev").disabled = page === 1;
+      document.getElementById("full-next").disabled = page === PAGES;
+      video.src = src(page);
+      video.play().catch(() => {});   // 自動再生が止められたときは、再生ボタンで始められる
+      // 次のページを先に読み込んでおき、切りかえを速くする
+      warm = page < PAGES ? Object.assign(document.createElement("video"), { preload: "auto", muted: true, src: src(page + 1) }) : null;
+    }
     function open() {
       back = document.activeElement;
-      frame.innerHTML = id
-        ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="音声付き解説資料" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
-        : `<div class="full-soon"><span class="soon">公開準備中</span><b>音声付き解説資料は、ただいま準備中です。</b><span>公開まで、もうしばらくお待ちください。<br>音声のない解説資料（PDF）は、いまダウンロードできます。</span></div>`;
+      frame.innerHTML = `<video controls autoplay playsinline title="音声付き解説資料"></video>`;
+      video = frame.querySelector("video");
+      video.addEventListener("ended", () => { if (page < PAGES) play(page + 1); });
       m.hidden = false; document.body.classList.add("modal-open");
+      play(1);
       m.querySelector(".modal-close").focus();
     }
     function close() {
       if (m.hidden) return;
-      m.hidden = true; frame.innerHTML = ""; document.body.classList.remove("modal-open");
+      m.hidden = true; frame.innerHTML = ""; video = null; warm = null;   // 再生を止める
+      document.body.classList.remove("modal-open");
       if (back) back.focus();
     }
+    document.getElementById("full-prev").addEventListener("click", () => play(page - 1));
+    document.getElementById("full-next").addEventListener("click", () => play(page + 1));
+    sel.addEventListener("change", () => play(Number(sel.value)));
     document.querySelectorAll("[data-play-full]").forEach(b => b.addEventListener("click", open));
     m.addEventListener("click", e => { if (e.target.closest("[data-close-full]")) close(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });

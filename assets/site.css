@@ -389,6 +389,10 @@
   .movie .btn-play { color: #fff; }
   .movie-visual { border: 0; padding: 0; background: none; cursor: pointer; display: block; width: 100%; }
   .movie-visual .screen { display: block; }
+  .movie-visual .screen.has-img { background: #2E050C; }
+  .movie-visual .screen.has-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s, filter .2s; }
+  .movie-visual:hover .screen.has-img img { transform: scale(1.02); filter: brightness(1.05); }
+  .movie-visual:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 10px; }
   /* PDF */
   .dl-card { display: grid; grid-template-columns: 120px 1fr; gap: 36px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 36px 40px; }
   .dl-icon { width: 120px; height: 150px; border-radius: 6px; background: var(--wine-grad); color: #fff; font-weight: 700; font-size: 26px; letter-spacing: .1em;
@@ -405,6 +409,12 @@
   .full-soon .soon { font-size: 12px; border: 1px solid rgba(255,255,255,.45); color: #F1D9B5; border-radius: 999px; padding: 2px 12px; }
   .full-soon b { font-size: 20px; }
   .full-soon span:last-child { font-size: 14px; color: #F0DEDF; }
+  .full-bar { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .fb-btn { border: 1.5px solid var(--wine); background: #fff; color: var(--wine); border-radius: 999px; padding: 5px 14px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .fb-btn:hover:not(:disabled) { background: var(--wine-tint); }
+  .fb-btn:disabled { opacity: .35; cursor: default; }
+  .fb-sel select { font: inherit; font-size: 13px; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; max-width: min(460px, 70vw); background: #fff; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .full-foot { font-size: 13px; color: var(--sub); margin: 12px 0 0; text-align: center; }
   @media (max-width: 860px) {
     .hero { padding-top: 48px; }
