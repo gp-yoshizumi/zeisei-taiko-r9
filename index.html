@@ -191,6 +191,17 @@
   </div>
 </div>
 
+<div class="modal" id="modal-slide" hidden>
+  <div class="modal-back" data-close-slide></div>
+  <div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="slide-title">
+    <button class="modal-close" type="button" data-close-slide aria-label="閉じる">×</button>
+    <div class="modal-meta" id="slide-meta"></div>
+    <h3 id="slide-title"></h3>
+    <div class="full-frame" id="slide-frame"></div>
+    <a class="modal-more" id="slide-more" href="#">この項目のくわしい解説を見る →</a>
+  </div>
+</div>
+
 <div class="modal" id="modal-full" hidden>
   <div class="modal-back" data-close-full></div>
   <div class="modal-box wide" role="dialog" aria-modal="true" aria-label="音声付き解説資料">
@@ -284,7 +295,7 @@
         <div class="meta">改正事項 ${String(it.no).padStart(2, "0")}／${D.items.length}${hasV ? `<span class="tag">動画あり${it.videos.length > 1 ? "（" + it.videos.length + "本）" : ""}</span>` : ""}</div>
         <h3>${esc(it.title)}</h3>
         <div class="hitokoto"><span class="label">ひとことで言うと</span><p>${esc(it.hitokoto)}</p></div>
-        ${(points || when) ? `<details class="more"><summary>もう少しくわしく</summary>${points}${when}</details>` : ""}
+        ${(points || when) ? `<details class="more" open><summary>もう少しくわしく</summary>${points}${when}</details>` : ""}
       </div>
       ${hasV ? `<div class="videos${it.videos.length > 1 ? " many" : ""}">${it.videos.map(videoHtml).join("")}</div>` : ""}
     </article>`;
@@ -297,7 +308,7 @@
   function slideBtn(it) {
     if (!it.slide) return "";
     const nn = String(it.slide).padStart(2, "0");
-    return `<a class="sbtn" href="videos/slide${nn}.mp4" target="_blank" rel="noopener" aria-label="${esc(it.title)}の解説動画（資料${it.slide}ページ）を見る"><span class="ic">${PLAY}</span>解説動画</a>`;
+    return `<button class="sbtn" type="button" data-slide="${it.no}" aria-label="${esc(it.title)}の解説動画（資料${it.slide}ページ）を見る"><span class="ic">${PLAY}</span>解説動画</button>`;
   }
   let rows = `<div class="sum-row sum-head" role="row"><div role="columnheader" style="text-align:center">番号</div><div role="columnheader">改正事項</div><div role="columnheader">ひとことで言うと</div><div role="columnheader" style="text-align:center">ショート動画</div><div role="columnheader" style="text-align:center">解説動画</div></div>`;
   D.chapters.forEach((c, ci) => {
@@ -349,7 +360,36 @@
     document.body.classList.remove("modal-open");
     if (lastFocus) lastFocus.focus();
   }
+  // 解説動画の窓（このページの中で再生する）
+  const sModal = document.getElementById("modal-slide");
+  let sBack = null;
+  function openSlide(no) {
+    const it = D.items.find(x => x.no === Number(no));
+    if (!it || !it.slide) return;
+    sBack = document.activeElement;
+    const nn = String(it.slide).padStart(2, "0");
+    document.getElementById("slide-meta").textContent = "解説動画　改正事項 " + String(it.no).padStart(2, "0") + "／" + D.items.length + "（解説資料 " + it.slide + "ページ）";
+    document.getElementById("slide-title").textContent = it.title;
+    document.getElementById("slide-more").href = "#item-" + it.no;
+    document.getElementById("slide-frame").innerHTML =
+      `<video src="videos/slide${nn}.mp4" controls autoplay playsinline preload="metadata" title="${esc(it.title)}の解説動画"></video>`;
+    sModal.hidden = false; document.body.classList.add("modal-open");
+    sModal.querySelector(".modal-close").focus();
+  }
+  function closeSlide() {
+    if (sModal.hidden) return;
+    sModal.hidden = true;
+    document.getElementById("slide-frame").innerHTML = "";   // 再生を止める
+    document.body.classList.remove("modal-open");
+    if (sBack) sBack.focus();
+  }
+  sModal.addEventListener("click", e => { if (e.target.closest("[data-close-slide]")) closeSlide(); });
+  document.getElementById("slide-more").addEventListener("click", closeSlide);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeSlide(); });
+
   sum.addEventListener("click", e => {
+    const sb = e.target.closest("[data-slide]");
+    if (sb) { openSlide(sb.dataset.slide); return; }
     if (e.target.closest("a")) return;   // 項目名のリンクは、くわしい解説へ移動
     const r = e.target.closest("[data-open]");
     if (r) openModal(r.dataset.open);
