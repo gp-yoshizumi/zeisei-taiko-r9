@@ -494,3 +494,5 @@
     .hero-photo .play { left: 71%; top: 45%; }
     .hero.has-photo .hero-grid { padding-top: 36px; }
   }
+  /* スマホの細い画面では、見出しの2行目（税制改正大綱がわかる。）が右の余白に収まるよう少し小さくする */
+  @media (max-width: 400px) { .hero h1 { font-size: 26px; } }
