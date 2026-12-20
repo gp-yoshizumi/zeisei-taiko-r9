@@ -515,3 +515,10 @@
   }
   /* スマホの細い画面では、見出しの2行目（税制改正大綱がわかる。）が右の余白に収まるよう少し小さくする */
   @media (max-width: 400px) { .hero h1 { font-size: 26px; } }
+  /* 大綱の原文（抜粋PDF）へのリンク */
+  .taiko { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .taiko-btn { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--wine); color: var(--wine); background: #fff;
+    border-radius: 999px; padding: 5px 14px; font-size: 13px; font-weight: 700; text-decoration: none; }
+  .taiko-btn:hover { background: var(--wine); color: #fff; }
+  .taiko-btn svg { width: 16px; height: 16px; }
+  .taiko-pages { font-size: 12.5px; color: var(--sub); }

@@ -17,7 +17,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo-tate.png">
-<link rel="stylesheet" href="assets/site.css?v=20261221b">
+<link rel="stylesheet" href="assets/site.css?v=20261221c">
 <style>.foot-link{margin:0 0 6px;font-size:14px}</style>
 </head>
 <body>
@@ -231,8 +231,9 @@
   </div>
 </div>
 
-<script src="data.js?v=20261221b"></script>
-<script src="videos.js?v=20261221b"></script>
+<script src="data.js?v=20261221c"></script>
+<script src="videos.js?v=20261221c"></script>
+<script src="taiko-pages.js?v=20261221c"></script>
 <script>
 (function () {
   const D = window.SITE_DATA;
@@ -362,6 +363,17 @@
     return (shorts || slide) ? `<div class="media">${shorts}${slide}</div>` : "";
   }
 
+  // 税制改正大綱の原文（該当ページの抜粋PDF）へのリンク
+  const TP = window.TAIKO_PAGES || {};
+  function taikoHtml(it) {
+    const t = TP[it.no];
+    if (!t) return "";
+    const pages = [t.basic && "第一 基本的考え方 " + t.basic, t.spec && "第二 具体的内容 " + t.spec].filter(Boolean).join("／");
+    return `<div class="taiko"><a class="taiko-btn" href="${t.pdf}" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+        大綱の原文を読む（PDF）</a><span class="taiko-pages">税制改正大綱の ${esc(pages)}</span></div>`;
+  }
+
   function itemHtml(it) {
     const ch = D.chapters[it.chapter];
     const hasV = it.videos.length > 0;
@@ -376,6 +388,7 @@
         <h3>${esc(it.title)}</h3>
         <div class="hitokoto"><span class="label">ひとことで言うと</span><p>${esc(it.hitokoto)}</p></div>
         ${(points || when) ? `<details class="more" open><summary>もう少しくわしく</summary>${points}${when}</details>` : ""}
+        ${taikoHtml(it)}
       </div>
       ${media}
     </article>`;
