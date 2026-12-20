@@ -513,6 +513,28 @@
     .hero-photo .play { left: 71%; top: 45%; }
     .hero.has-photo .hero-grid { padding-top: 36px; }
   }
+  /* トップ画像の上にキャッチコピーとボタンを重ねる（横幅1000px以上の画面）
+     写真は高さ（--h）に合わせて元の縦横比のまま置き、ノートパソコンが必ず画面の右半分に来るように位置を決める。
+     左半分にはワインレッドの影を敷いて、文字を読みやすくする */
+  @media (min-width: 1000px) {
+    .hero.has-photo .hero-stage { --h: clamp(560px, 40vw, 680px); position: relative; height: var(--h); overflow: hidden;
+      background: #2E050C; display: flex; align-items: center; }
+    .hero.has-photo .hero-photo { position: absolute; top: 0; height: var(--h); width: calc(var(--h) * 3.2);
+      left: calc(50% - var(--h) * 1.536); background: transparent; }
+    .hero.has-photo .hero-photo img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+    .hero.has-photo .hero-photo::after { display: none; }
+    .hero.has-photo .hero-stage::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(90deg, rgba(46,5,12,.95) 0%, rgba(62,8,18,.9) 36%, rgba(62,8,18,.6) 50%, rgba(46,5,12,0) 60%),
+                  linear-gradient(180deg, rgba(46,5,12,0) 75%, rgba(46,5,12,.45)); }
+    .hero.has-photo .hero-photo .play { z-index: 2; }
+    .hero.has-photo .hero-grid { position: relative; z-index: 2; width: 100%; padding-top: 40px; padding-bottom: 40px; pointer-events: none; }
+    .hero.has-photo .hero-grid > div { pointer-events: auto; max-width: 570px; }
+    .hero.has-photo h1 { text-shadow: 0 2px 18px rgba(0,0,0,.35); }
+    .hero.has-photo p.lead { max-width: 560px; text-shadow: 0 1px 10px rgba(0,0,0,.35); }
+  }
+  /* ボタンは2つとも白で統一（「音声なし」のPDFのボタンも同じ白） */
+  .hero .btn.outline { background: #fff; color: var(--wine); border-color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  .hero .btn.outline:hover { background: #F7EDEE; }
   /* スマホの細い画面では、見出しの2行目（税制改正大綱がわかる。）が右の余白に収まるよう少し小さくする */
   @media (max-width: 400px) { .hero h1 { font-size: 26px; } }
   /* 大綱の原文（抜粋PDF）へのリンク */
