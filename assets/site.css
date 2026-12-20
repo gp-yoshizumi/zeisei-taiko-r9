@@ -433,7 +433,7 @@
   }
 
   /* 広告（年間カレンダー） */
-  .promo-wrap { padding: 8px 0 56px; }
+  .promo-wrap { padding-top: 8px; padding-bottom: 56px; }   /* 左右の余白は .wrap のものを使う */
   .promo {
     position: relative; display: grid; grid-template-columns: 1fr; min-height: 220px; border-radius: 10px; overflow: hidden;
     text-decoration: none; color: #fff; background: #0E2A52 url("calendar-thumb.webp") right center / auto 100% no-repeat;
@@ -449,6 +449,15 @@
   .promo-btn { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: #0B2246; font-weight: 700; font-size: 14px; border-radius: 4px; padding: 9px 18px; }
   .promo-btn svg { width: 14px; height: 14px; }
   .promo-ext { font-size: 12px; color: var(--sub); margin: 8px 2px 0; }
+  /* 広告（就業規則作成・年間カレンダー）：細長いバナーを横に並べる。文言は画像の中にある */
+  .promo-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .promo-row > a { min-width: 0; }
+  .promo-wide { display: block; border-radius: 8px; overflow: hidden; background: #0B2246;
+    box-shadow: 0 8px 22px rgba(10,30,60,.16); transition: transform .2s, box-shadow .2s; }
+  .promo-wide img { display: block; width: 100%; height: auto; }
+  .promo-wide:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(10,30,60,.24); }
+  .promo-wide:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 860px) { .promo-row { grid-template-columns: 1fr; gap: 12px; } }
   /* 広告（就業規則作成）：文言とボタンは画像の中にある */
   .promo-banner { display: block; margin-top: 28px; border-radius: 10px; overflow: hidden; background: #0B2246;
     box-shadow: 0 14px 34px rgba(10,30,60,.18); transition: transform .2s, box-shadow .2s; }
