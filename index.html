@@ -17,7 +17,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo-tate.png">
-<link rel="stylesheet" href="assets/site.css?v=20261220b">
+<link rel="stylesheet" href="assets/site.css?v=20261220c">
 <style>.foot-link{margin:0 0 6px;font-size:14px}</style>
 </head>
 <body>
@@ -231,13 +231,19 @@
   </div>
 </div>
 
-<script src="data.js?v=20261220b"></script>
-<script src="videos.js?v=20261220b"></script>
+<script src="data.js?v=20261220c"></script>
+<script src="videos.js?v=20261220c"></script>
 <script>
 (function () {
   const D = window.SITE_DATA;
   const URLS = window.VIDEO_URLS || {};
   const DL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>';
+
+  // 公開済みの動画がある項目は、公開済みのものだけを出す（まだの項目は「公開準備中」の枠を残す）
+  D.items.forEach(it => {
+    const pub = it.videos.filter(v => youtubeId(URLS[v.key]));
+    if (pub.length) it.videos = pub;
+  });
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -390,13 +396,16 @@
   // ショート動画の窓
   const modal = document.getElementById("modal");
   let lastFocus = null;
+  // 全画面表示（iPhone は動画の枠の全画面に対応していないため、YouTube で開くボタンも出す）
+  const canFs = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
   function showVideo(it, i) {
     const v = it.videos[i];
     const id = youtubeId(URLS[v.key]);
     document.getElementById("modal-body").innerHTML = `<div class="frame">${id
       ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
       : `<div class="placeholder"><span class="soon">動画は公開準備中</span><span class="ttl">${esc(v.title)}</span><span class="brand">ガルベラチャンネル</span></div>`}</div>
-      ${id ? `<p class="vt">${esc(v.title)}</p>` : ""}`;
+      ${id ? `<p class="vt">${esc(v.title)}</p>
+      <div class="vfs">${canFs ? `<button type="button" class="fb-btn" data-fs>全画面で見る</button>` : ""}<a class="fb-btn" href="https://www.youtube.com/shorts/${id}" target="_blank" rel="noopener">YouTube で開く</a></div>` : ""}`;
     document.querySelectorAll("#modal-tabs button").forEach((b, j) => b.setAttribute("aria-pressed", j === i));
   }
   function openModal(no) {
@@ -457,7 +466,13 @@
     const r = e.target.closest("[data-open]");
     if (r) openModal(r.dataset.open);
   });
-  modal.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeModal(); });
+  modal.addEventListener("click", e => {
+    if (e.target.closest("[data-close]")) closeModal();
+    if (e.target.closest("[data-fs]")) {
+      const f = modal.querySelector("#modal-body .frame");
+      (f.requestFullscreen || f.webkitRequestFullscreen).call(f);
+    }
+  });
   document.getElementById("modal-more").addEventListener("click", closeModal);
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
