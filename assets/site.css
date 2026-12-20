@@ -409,6 +409,11 @@
   .full-soon .soon { font-size: 12px; border: 1px solid rgba(255,255,255,.45); color: #F1D9B5; border-radius: 999px; padding: 2px 12px; }
   .full-soon b { font-size: 20px; }
   .full-soon span:last-child { font-size: 14px; color: #F0DEDF; }
+  .full-mode { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+  .full-mode[hidden] { display: none; }
+  .full-mode button { border: 1.5px solid var(--wine); background: #fff; color: var(--wine); border-radius: 999px; padding: 6px 16px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .full-mode button[aria-pressed="true"] { background: var(--wine-grad); color: #fff; border-color: transparent; }
+  .full-bar[hidden] { display: none; }
   .full-bar { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
   .fb-btn { border: 1.5px solid var(--wine); background: #fff; color: var(--wine); border-radius: 999px; padding: 5px 14px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
   .fb-btn:hover:not(:disabled) { background: var(--wine-tint); }

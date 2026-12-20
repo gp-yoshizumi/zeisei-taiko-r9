@@ -213,13 +213,17 @@
     <button class="modal-close" type="button" data-close-full aria-label="閉じる">×</button>
     <div class="modal-meta">音声付き解説資料（約50分）</div>
     <h3>令和9年度 税制改正大綱 やさしい解説</h3>
+    <div class="full-mode" role="group" aria-label="見かたを選ぶ">
+      <button type="button" data-mode="site" aria-pressed="true">ページごとに見る（このサイト）</button>
+      <button type="button" data-mode="yt" aria-pressed="false">YouTube で見る（1本・約47分）</button>
+    </div>
     <div class="full-frame" id="full-frame"></div>
-    <div class="full-bar">
+    <div class="full-bar" id="full-bar">
       <button type="button" class="fb-btn" id="full-prev">‹ 前のページ</button>
       <label class="fb-sel"><span class="sr">再生するページ</span><select id="full-page"></select></label>
       <button type="button" class="fb-btn" id="full-next">次のページ ›</button>
     </div>
-    <p class="full-foot">1ページずつの動画を、最後まで自動で続けて再生します。音声のない解説資料（PDF）は、<a href="docs/r9-zeisei-taiko-all.pdf" download="令和9年度_税制改正大綱_やさしい解説.pdf">こちらからダウンロード</a>できます。</p>
+    <p class="full-foot"><span id="full-note">1ページずつの動画を、最後まで自動で続けて再生します。</span>音声のない解説資料（PDF）は、<a href="docs/r9-zeisei-taiko-all.pdf" download="令和9年度_税制改正大綱_やさしい解説.pdf">こちらからダウンロード</a>できます。</p>
   </div>
 </div>
 
@@ -248,7 +252,7 @@
     const m = document.getElementById("modal-full");
     const frame = document.getElementById("full-frame");
     const sel = document.getElementById("full-page");
-    document.getElementById("full-status").textContent = "このサイトの中で、全60ページを1ページ目から順に自動で再生します。";
+    document.getElementById("full-status").textContent = "このサイトの中で、全60ページを1ページ目から順に自動で再生します。YouTube 版でも見られます。";
     // ページの名前（改正事項・章のページは、その題名を添える）
     const names = {};
     D.chapters.forEach(c => { names[c.slide] = c.no + "　" + c.title; });
@@ -257,7 +261,10 @@
     sel.innerHTML = Array.from({ length: PAGES }, (_, i) =>
       `<option value="${i + 1}">${i + 1}／${PAGES}ページ${names[i + 1] ? "　" + esc(names[i + 1]) : ""}</option>`).join("");
     const src = n => "videos/slide" + String(n).padStart(2, "0") + ".mp4";
-    let page = 1, video = null, warm = null, back = null;
+    let page = 1, video = null, warm = null, back = null, mode = "site";
+    const ytId = youtubeId((window.FULL_VIDEO || {}).url);
+    const modeBtns = m.querySelectorAll("[data-mode]");
+    if (!ytId) m.querySelector(".full-mode").hidden = true;   // YouTube 版のアドレスがないときは、切りかえを出さない
     function play(n) {
       page = Math.min(Math.max(n, 1), PAGES);
       sel.value = page;
@@ -268,13 +275,31 @@
       // 次のページを先に読み込んでおき、切りかえを速くする
       warm = page < PAGES ? Object.assign(document.createElement("video"), { preload: "auto", muted: true, src: src(page + 1) }) : null;
     }
-    function open() {
-      back = document.activeElement;
+    // 見かたを切りかえる（site：このサイトの60本を順に再生／yt：YouTube 版の1本）
+    function setMode(md, startPage) {
+      mode = md;
+      modeBtns.forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === md));
+      document.getElementById("full-bar").hidden = md !== "site";
+      document.getElementById("full-note").textContent = md === "site"
+        ? "1ページずつの動画を、最後まで自動で続けて再生します。"
+        : "YouTube の動画を、このサイトの中で再生します。";
+      warm = null;
+      if (md === "yt") {
+        video = null;
+        frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0" title="音声付き解説資料（YouTube 版）" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+        return;
+      }
       frame.innerHTML = `<video controls autoplay playsinline title="音声付き解説資料"></video>`;
       video = frame.querySelector("video");
       video.addEventListener("ended", () => { if (page < PAGES) play(page + 1); });
+      play(startPage || 1);
+    }
+    modeBtns.forEach(b => b.addEventListener("click", () => { if (b.dataset.mode !== mode) setMode(b.dataset.mode, page); }));
+    function open() {
+      back = document.activeElement;
       m.hidden = false; document.body.classList.add("modal-open");
-      play(1);
+      page = 1;
+      setMode("site", 1);
       m.querySelector(".modal-close").focus();
     }
     function close() {
@@ -380,7 +405,9 @@
     tabs.innerHTML = it.videos.length > 1 ? it.videos.map((v, j) => `<button type="button" data-i="${j}">動画${j + 1}</button>`).join("") : "";
     tabs.onclick = e => { const b = e.target.closest("button"); if (b) showVideo(it, Number(b.dataset.i)); };
     document.getElementById("modal-more").href = "#item-" + it.no;
-    showVideo(it, 0);
+    // 公開済みの動画があれば、それを先に出す
+    const first = it.videos.findIndex(v => youtubeId(URLS[v.key]));
+    showVideo(it, first < 0 ? 0 : first);
     modal.hidden = false;
     document.body.classList.add("modal-open");
     modal.querySelector(".modal-close").focus();
