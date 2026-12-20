@@ -17,7 +17,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo-tate.png">
-<link rel="stylesheet" href="assets/site.css?v=20261220c">
+<link rel="stylesheet" href="assets/site.css?v=20261221a">
 <style>.foot-link{margin:0 0 6px;font-size:14px}</style>
 </head>
 <body>
@@ -231,20 +231,18 @@
   </div>
 </div>
 
-<script src="data.js?v=20261220c"></script>
-<script src="videos.js?v=20261220c"></script>
+<script src="data.js?v=20261221a"></script>
+<script src="videos.js?v=20261221a"></script>
 <script>
 (function () {
   const D = window.SITE_DATA;
   const URLS = window.VIDEO_URLS || {};
   const DL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>';
 
-  // 公開済みの動画がある項目は、公開済みのものだけを出す（まだの項目は「公開準備中」の枠を残す）
-  D.items.forEach(it => {
-    const pub = it.videos.filter(v => youtubeId(URLS[v.key]));
-    if (pub.length) it.videos = pub;
-  });
+  // ショート動画は、videos.js にアドレスを入れたものだけを出す（まだのものはボタンもサムネイルも出さない）
+  D.items.forEach(it => { it.videos = it.videos.filter(v => youtubeId(URLS[v.key])); });
 
+  const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   // YouTube のアドレスから動画IDを取り出す（shorts / watch / youtu.be / IDだけ、のどれでもよい）
@@ -340,36 +338,46 @@
   document.getElementById("future-grid").innerHTML = D.future.list.map(f =>
     `<div><b>${esc(f.name)}</b><p>${esc(f.desc)}</p></div>`).join("");
 
-  function videoHtml(v) {
+  // 各項目の右側に出すサムネイル（押すと、それぞれの動画の窓が開く）
+  function shortThumb(it, v) {
     const id = youtubeId(URLS[v.key]);
-    const inner = id
-      ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="${esc(v.title)}" loading="lazy"
-           allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`
-      : `<div class="placeholder"><span class="soon">動画は公開準備中</span>
-           <span class="ttl">${esc(v.title)}</span><span class="brand">ガルベラチャンネル</span></div>`;
-    return `<div class="video"><div class="frame">${inner}</div>${id ? `<div class="cap">${esc(v.title)}</div>` : ""}</div>`;
+    return `<button type="button" class="mthumb short" data-open="${it.no}" aria-label="${esc(v.title)}（ショート動画）を見る">
+        <img src="https://i.ytimg.com/vi/${id}/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'">
+        <span class="pl">${PLAY}</span></button>`;
+  }
+  function slideThumb(it) {
+    const nn = String(it.slide).padStart(2, "0");
+    return `<button type="button" class="mthumb slide" data-slide="${it.no}" aria-label="${esc(it.title)}の解説動画（資料${it.slide}ページ）を見る">
+        <img src="assets/slides/slide${nn}.webp" alt="" loading="lazy"><span class="pl">${PLAY}</span></button>`;
+  }
+  function mediaHtml(it) {
+    const shorts = it.videos.length
+      ? `<div class="mgroup"><div class="mlabel">ショート動画</div><div class="mrow">${it.videos.map(v => shortThumb(it, v)).join("")}</div></div>` : "";
+    const slide = it.slide
+      ? `<div class="mgroup"><div class="mlabel">解説動画（資料${it.slide}ページ）</div>${slideThumb(it)}</div>` : "";
+    return (shorts || slide) ? `<div class="media">${shorts}${slide}</div>` : "";
   }
 
   function itemHtml(it) {
     const ch = D.chapters[it.chapter];
     const hasV = it.videos.length > 0;
+    const media = mediaHtml(it);
     const points = it.points.length ? `<ul>${it.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : "";
     const when = (it.itsukara || it.dareni)
       ? `<dl class="when">${it.itsukara ? `<dt>いつから</dt><dd>${esc(it.itsukara)}</dd>` : ""}${it.dareni ? `<dt>だれに</dt><dd>${esc(it.dareni)}</dd>` : ""}</dl>` : "";
     return `
-    <article class="item${hasV ? " has-video" : ""}" id="item-${it.no}">
+    <article class="item${media ? " has-video" : ""}" id="item-${it.no}">
       <div>
-        <div class="meta">改正事項 ${String(it.no).padStart(2, "0")}／${D.items.length}${hasV ? `<span class="tag">動画あり${it.videos.length > 1 ? "（" + it.videos.length + "本）" : ""}</span>` : ""}</div>
+        <div class="meta">改正事項 ${String(it.no).padStart(2, "0")}／${D.items.length}${hasV ? `<span class="tag">ショート動画あり${it.videos.length > 1 ? "（" + it.videos.length + "本）" : ""}</span>` : ""}</div>
         <h3>${esc(it.title)}</h3>
         <div class="hitokoto"><span class="label">ひとことで言うと</span><p>${esc(it.hitokoto)}</p></div>
         ${(points || when) ? `<details class="more" open><summary>もう少しくわしく</summary>${points}${when}</details>` : ""}
       </div>
-      ${hasV ? `<div class="videos${it.videos.length > 1 ? " many" : ""}">${it.videos.map(videoHtml).join("")}</div>` : ""}
+      ${media}
     </article>`;
   }
 
   // 冒頭の一覧表
-  const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
   const sum = document.getElementById("sum-table");
   // 解説資料のそのページだけを音声つきで見る動画（videos/slideNN.mp4）
   function slideBtn(it) {
@@ -484,6 +492,14 @@
       <p>${esc(c.lead)}</p>
       ${D.items.filter(it => it.chapter === ci).map(itemHtml).join("")}
     </section>`).join("");
+
+  // 各項目のサムネイルを押したとき
+  list.addEventListener("click", e => {
+    const sb = e.target.closest("[data-slide]");
+    if (sb) { openSlide(sb.dataset.slide); return; }
+    const r = e.target.closest("button[data-open]");
+    if (r) openModal(r.dataset.open);
+  });
 
   // 絞り込み
   const chips = document.getElementById("chips");

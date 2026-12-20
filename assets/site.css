@@ -146,6 +146,21 @@
   .videos.many { display: grid; grid-template-columns: repeat(2, 160px); gap: 14px; }
   .videos.many .video, .videos.many .video .frame { width: 160px; }
   .videos.many .placeholder .ttl { font-size: 13px; }
+  /* 各項目の右側：ショート動画（前の半分の大きさ）と解説動画を縦に並べる */
+  .media { width: 200px; display: flex; flex-direction: column; gap: 16px; }
+  .mlabel { font-size: 12px; font-weight: 700; color: var(--wine); margin-bottom: 6px; letter-spacing: .04em; }
+  .mrow { display: flex; gap: 8px; }
+  .mthumb { position: relative; display: block; padding: 0; border: 0; cursor: pointer; overflow: hidden; border-radius: 8px; background: #1d1d1d; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+  .mthumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
+  .mthumb:hover img { transform: scale(1.04); }
+  .mthumb.short { width: 100px; aspect-ratio: 9 / 16; }
+  .mthumb.slide { width: 200px; aspect-ratio: 16 / 9; border: 1px solid var(--line); background: #fff; }
+  .mthumb .pl { position: absolute; left: 50%; top: 50%; width: 38px; height: 38px; transform: translate(-50%,-50%); border-radius: 50%;
+    background: rgba(106,18,32,.88); color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 5px rgba(255,255,255,.35); }
+  .mthumb .pl svg { width: 18px; height: 18px; margin-left: 2px; }
+  @media (max-width: 860px) {
+    .media { width: auto; flex-direction: row; align-items: flex-end; flex-wrap: wrap; }
+  }
 
   .empty { padding: 60px 0; text-align: center; color: var(--sub); display: none; }
 
