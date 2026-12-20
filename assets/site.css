@@ -452,6 +452,7 @@
   /* 広告（就業規則作成・年間カレンダー）：細長いバナーを横に並べる。文言は画像の中にある */
   .promo-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .promo-row > a { min-width: 0; }
+  .promo-row.one { grid-template-columns: minmax(0, 560px); }   /* 1つだけのときも、横並びのときと同じ大きさ */
   .promo-wide { display: block; border-radius: 8px; overflow: hidden; background: #0B2246;
     box-shadow: 0 8px 22px rgba(10,30,60,.16); transition: transform .2s, box-shadow .2s; }
   .promo-wide img { display: block; width: 100%; height: auto; }
