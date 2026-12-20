@@ -17,7 +17,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo-tate.png">
-<link rel="stylesheet" href="assets/site.css?v=20261221a">
+<link rel="stylesheet" href="assets/site.css?v=20261221b">
 <style>.foot-link{margin:0 0 6px;font-size:14px}</style>
 </head>
 <body>
@@ -231,8 +231,8 @@
   </div>
 </div>
 
-<script src="data.js?v=20261221a"></script>
-<script src="videos.js?v=20261221a"></script>
+<script src="data.js?v=20261221b"></script>
+<script src="videos.js?v=20261221b"></script>
 <script>
 (function () {
   const D = window.SITE_DATA;
@@ -319,7 +319,11 @@
     document.getElementById("full-prev").addEventListener("click", () => play(page - 1));
     document.getElementById("full-next").addEventListener("click", () => play(page + 1));
     sel.addEventListener("change", () => play(Number(sel.value)));
-    document.querySelectorAll("[data-play-full]").forEach(b => b.addEventListener("click", open));
+    // 全体の解説動画は、YouTube のページを新しいタブで開く（サイト内の窓では再生しない）
+    document.querySelectorAll("[data-play-full]").forEach(b => {
+      b.setAttribute("aria-label", (b.getAttribute("aria-label") || b.textContent.trim()) + "（YouTube が新しいタブで開きます）");
+      b.addEventListener("click", () => window.open(FULL_VIDEO.url, "_blank", "noopener"));
+    });
     m.addEventListener("click", e => { if (e.target.closest("[data-close-full]")) close(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
   })();
