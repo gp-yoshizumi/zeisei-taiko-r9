@@ -17,7 +17,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo-tate.png">
-<link rel="stylesheet" href="assets/site.css?v=20261221f">
+<link rel="stylesheet" href="assets/site.css?v=20261221g">
 <style>.foot-link{margin:0 0 6px;font-size:14px}</style>
 </head>
 <body>
@@ -233,9 +233,9 @@
   </div>
 </div>
 
-<script src="data.js?v=20261221f"></script>
-<script src="videos.js?v=20261221f"></script>
-<script src="taiko-pages.js?v=20261221f"></script>
+<script src="data.js?v=20261221g"></script>
+<script src="videos.js?v=20261221g"></script>
+<script src="taiko-pages.js?v=20261221g"></script>
 <script>
 (function () {
   const D = window.SITE_DATA;
@@ -271,7 +271,8 @@
     names[1] = "表紙";
     sel.innerHTML = Array.from({ length: PAGES }, (_, i) =>
       `<option value="${i + 1}">${i + 1}／${PAGES}ページ${names[i + 1] ? "　" + esc(names[i + 1]) : ""}</option>`).join("");
-    const src = n => "videos/slide" + String(n).padStart(2, "0") + ".mp4";
+    const MV = "?v=20261221d";   // 動画とサムネイルを作り直したら番号を変える（古い画像が残らないように）
+    const src = n => "videos/slide" + String(n).padStart(2, "0") + ".mp4" + MV;
     let page = 1, video = null, warm = null, back = null, mode = "site";
     const ytId = youtubeId((window.FULL_VIDEO || {}).url);
     const modeBtns = m.querySelectorAll("[data-mode]");
@@ -355,7 +356,7 @@
   function slideThumb(it) {
     const nn = String(it.slide).padStart(2, "0");
     return `<button type="button" class="mthumb slide" data-slide="${it.no}" aria-label="${esc(it.title)}の解説動画（資料${it.slide}ページ）を見る">
-        <img src="assets/slides/slide${nn}.webp" alt="" loading="lazy"><span class="pl">${PLAY}</span></button>`;
+        <img src="assets/slides/slide${nn}.webp?v=20261221d" alt="" loading="lazy"><span class="pl">${PLAY}</span></button>`;
   }
   function mediaHtml(it) {
     const shorts = it.videos.length
@@ -471,7 +472,7 @@
     document.getElementById("slide-title").textContent = it.title;
     document.getElementById("slide-more").href = "#item-" + it.no;
     document.getElementById("slide-frame").innerHTML =
-      `<video src="videos/slide${nn}.mp4" controls autoplay playsinline preload="metadata" title="${esc(it.title)}の解説動画"></video>`;
+      `<video src="videos/slide${nn}.mp4?v=20261221d" controls autoplay playsinline preload="metadata" title="${esc(it.title)}の解説動画"></video>`;
     sModal.hidden = false; document.body.classList.add("modal-open");
     sModal.querySelector(".modal-close").focus();
   }
