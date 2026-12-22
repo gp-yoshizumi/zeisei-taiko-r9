@@ -3,6 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google アナリティクス（gerbera.co.jp で開かれたときだけ数える） -->
+<script>
+if (/(^|\.)gerbera\.co\.jp$/.test(location.hostname)) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag("js", new Date());
+  gtag("config", "GT-PBZG62B");
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=GT-PBZG62B";
+  document.head.appendChild(s);
+}
+</script>
 <title>聞くだけでわかる 令和9年度 税制改正大綱｜音声付き解説資料を無料公開｜税理士法人ガルベラ・パートナーズ</title>
 <meta name="description" content="令和9年度税制改正大綱の解説資料を、約50分の音声付きで無料公開。スライドを見ながら聞くだけで、49の改正事項の全体がわかります。解説資料（PDF）もいつでもダウンロードできます。運営：税理士法人ガルベラ・パートナーズ">
 <!-- XやFacebookでアドレスを貼ったときのカード（画像つき） -->

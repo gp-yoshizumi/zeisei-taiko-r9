@@ -3,6 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google アナリティクス（gerbera.co.jp で開かれたときだけ数える） -->
+<script>
+if (/(^|\.)gerbera\.co\.jp$/.test(location.hostname)) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag("js", new Date());
+  gtag("config", "GT-PBZG62B");
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=GT-PBZG62B";
+  document.head.appendChild(s);
+}
+</script>
 <title>当社について｜税理士法人ガルベラ・パートナーズ</title>
 <meta name="description" content="ガルベラ・パートナーズグループは、税理士法人・社会保険労務士法人・行政書士法人・コンサルティング会社・海外法人で構成される専門家グループです。経営理念、グループ構成、業務内容、沿革、拠点をご紹介します。">
 <!-- XやFacebookでアドレスを貼ったときのカード（画像つき） -->
