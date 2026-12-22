@@ -25,5 +25,5 @@ window.VIDEO_URLS = {
 // サイトの中では、videos フォルダの slide01.mp4～slide60.mp4 を1ページ目から順に自動で再生します。
 // 下の url は YouTube 版のアドレス。窓の「YouTube で見る」を押すと、これを再生します。
 window.FULL_VIDEO = {
-  url: "https://youtu.be/iPvHFc5r1g8",
+  url: "https://youtu.be/nRXOdxG0o4I",
 };
