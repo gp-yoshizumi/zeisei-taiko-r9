@@ -360,12 +360,12 @@ if (/(^|\.)gerbera\.co\.jp$/.test(location.hostname)) {
     `<div><b>${esc(f.name)}</b><p>${esc(f.desc)}</p></div>`).join("");
 
   // 各項目の右側に出すサムネイル（押すと、それぞれの動画の窓が開く）
-  // 縦長の画像がまだないとき、YouTube は灰色の小さな画像を返す。そのときは横長の画像の中央を使う
+  // 動画の表紙（横長の画像の中央）を使う。大きい画像がまだないときは灰色の小さな画像が返るので、小さいほうの表紙に切りかえる
   window.shortFallback = (img, id) => { img.onload = img.onerror = null; img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; };
   function shortThumb(it, v) {
     const id = youtubeId(URLS[v.key]);
     return `<button type="button" class="mthumb short" data-open="${it.no}" aria-label="${esc(v.title)}（ショート動画）を見る">
-        <img src="https://i.ytimg.com/vi/${id}/oar2.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<=120)shortFallback(this,'${id}')" onerror="shortFallback(this,'${id}')">
+        <img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt="" loading="lazy" onload="if(this.naturalWidth<=120)shortFallback(this,'${id}')" onerror="shortFallback(this,'${id}')">
         <span class="pl">${PLAY}</span></button>`;
   }
   function slideThumb(it) {
