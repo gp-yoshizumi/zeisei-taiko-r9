@@ -247,12 +247,17 @@ if (/(^|\.)gerbera\.co\.jp$/.test(location.hostname)) {
 </div>
 
 <script src="data.js?v=20261222c"></script>
-<script src="videos.js?v=20261224c"></script>
+<script src="videos.js?v=20261226a"></script>
 <script src="taiko-pages.js?v=20261222c"></script>
 <script>
 (function () {
   const D = window.SITE_DATA;
-  const URLS = window.VIDEO_URLS || {};
+  // 公開日（from）がついた動画は、その日の午前0時（日本時間）になるまで出さない
+  const URLS = {};
+  Object.entries(window.VIDEO_URLS || {}).forEach(([key, v]) => {
+    if (typeof v === "string") URLS[key] = v;
+    else if (v && Date.now() >= Date.parse(v.from + "T00:00:00+09:00")) URLS[key] = v.url;
+  });
   const DL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>';
 
   // ショート動画は、videos.js にアドレスを入れたものだけを出す（まだのものはボタンもサムネイルも出さない）
